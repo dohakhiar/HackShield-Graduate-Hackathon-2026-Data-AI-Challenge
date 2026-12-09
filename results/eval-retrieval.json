@@ -1,0 +1,21 @@
+{
+  "hit_at_1": 0.7,
+  "n": 10,
+  "misses": [
+    {
+      "query": "La garantie collision s'applique-t-elle pendant la periode du contrat ?",
+      "expected": "C-01",
+      "got": "C-02"
+    },
+    {
+      "query": "engine breakdown with no accident",
+      "expected": "C-02",
+      "got": "C-01"
+    },
+    {
+      "query": "the customer did not send any photo or repair quote",
+      "expected": "C-03",
+      "got": "C-04"
+    }
+  ]
+}

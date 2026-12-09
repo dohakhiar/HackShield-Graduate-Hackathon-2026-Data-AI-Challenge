@@ -1,0 +1,23 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "decision": "covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": 1550.0,
+  "citations": [
+    "ev-form-incident-date",
+    "ev-form-incident-type",
+    "ev-pdf-estimate-amount",
+    "ev-policy-coverage",
+    "ev-image-damage-left-side",
+    "ev-policy-deductible",
+    "C-01",
+    "C-05"
+  ],
+  "confidence": 0.85,
+  "needs_human_review": false,
+  "states": [],
+  "explanation": "Sinistre couvert. Montant eligible : 1550 EUR apres franchise. Risque de fraude low (score 0.00). Collision couverte pendant la periode de validite de la police. Montant eligible = 1850 EUR - franchise 300 EUR = 1550 EUR. Preuves : [ev-form-incident-date] [ev-form-incident-type] [ev-pdf-estimate-amount] [ev-policy-coverage] [ev-image-damage-left-side] [ev-policy-deductible] [C-01] [C-05]"
+}

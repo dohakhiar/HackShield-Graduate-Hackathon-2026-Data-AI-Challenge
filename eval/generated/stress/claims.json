@@ -1,0 +1,830 @@
+[
+  {
+    "claim_id": "CLM-STRESS-001",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-07-05",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 4703.34,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-STRESS-001-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-002",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-05-20",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 3242.08,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-003",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-10-28",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 4285.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-003-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-004",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-05-16",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 10277,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-004-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-005",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-09-18",
+      "type": "collision",
+      "description": "Back bumper crushed in traffic."
+    },
+    "estimated_amount_eur": 1036.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-005-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-006",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-12-05",
+      "type": "mechanical_failure",
+      "description": "Turbo exploded on the highway."
+    },
+    "estimated_amount_eur": 1491,
+    "attachments": [
+      "files/CLM-STRESS-006-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-007",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2027-01-23",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 5594.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-007-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-008",
+    "policy_id": "POL-STRESS-04",
+    "incident": {
+      "date": "2026-03-10",
+      "type": "theft",
+      "description": "Car gone from the parking lot this morning."
+    },
+    "estimated_amount_eur": 6098,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-009",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-10-03",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 5658.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-009-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-010",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-06-11",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 4775.14,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-010-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-011",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-08-06",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 4590.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-011-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-012",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-05-26",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 4892.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-012-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-013",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-05-27",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 1472.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-013-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-014",
+    "policy_id": "POL-STRESS-05",
+    "incident": {
+      "date": "2026-10-31",
+      "type": "collision",
+      "description": "Car was a total wreck when I came back, no idea how."
+    },
+    "estimated_amount_eur": 2597,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-014-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-015",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-10-01",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 2223.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-STRESS-015-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-016",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-08-10",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 1267.47,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-017",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-06-20",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 4291.19,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-017-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-018",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-08-20",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 8865,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-018-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-019",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-10-14",
+      "type": "collision",
+      "description": "Back bumper crushed in traffic."
+    },
+    "estimated_amount_eur": 3366.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-019-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-020",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "mechanical_failure",
+      "description": "Turbo exploded on the highway."
+    },
+    "estimated_amount_eur": 2873,
+    "attachments": [
+      "files/CLM-STRESS-020-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-021",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2027-01-06",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 623.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-021-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-022",
+    "policy_id": "POL-STRESS-04",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "theft",
+      "description": "Car gone from the parking lot this morning."
+    },
+    "estimated_amount_eur": 5613,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-023",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-10-05",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 617.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-023-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-024",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-10-11",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 3321.25,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-024-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-025",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-09-07",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 2480.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-025-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-026",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-10-23",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 3172.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-026-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-027",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-06-24",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 3396.62,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-027-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-028",
+    "policy_id": "POL-STRESS-05",
+    "incident": {
+      "date": "2026-11-11",
+      "type": "collision",
+      "description": "Car was a total wreck when I came back, no idea how."
+    },
+    "estimated_amount_eur": 3577,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-028-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-029",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-10-02",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 968.83,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-STRESS-029-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-030",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-06-18",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 2376.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-031",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-09-14",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 1673.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-031-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-032",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-10-14",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 24163,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-032-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-033",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-05-07",
+      "type": "collision",
+      "description": "A truck reversed into my tailgate."
+    },
+    "estimated_amount_eur": 5901.62,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-033-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-034",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-11-01",
+      "type": "mechanical_failure",
+      "description": "Turbo exploded on the highway."
+    },
+    "estimated_amount_eur": 1977,
+    "attachments": [
+      "files/CLM-STRESS-034-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-035",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2027-01-15",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 1270.81,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-035-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-036",
+    "policy_id": "POL-STRESS-04",
+    "incident": {
+      "date": "2026-05-10",
+      "type": "theft",
+      "description": "Car gone from the parking lot this morning."
+    },
+    "estimated_amount_eur": 11670,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-037",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-04-18",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 3342.39,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-037-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-038",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-09-11",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 1605.4,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-038-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-039",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-11-21",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 3269.08,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-039-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-040",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-05-01",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 5740.91,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-040-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-041",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-04-06",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 2612.42,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-041-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-042",
+    "policy_id": "POL-STRESS-05",
+    "incident": {
+      "date": "2026-11-13",
+      "type": "collision",
+      "description": "Car was a total wreck when I came back, no idea how."
+    },
+    "estimated_amount_eur": 2444,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-042-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-043",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-08-13",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 1504.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-STRESS-043-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-044",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-05-03",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 4209.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-045",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-09-13",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 5255.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-045-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-046",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-08-26",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 9182,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-046-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-047",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2026-07-13",
+      "type": "collision",
+      "description": "A truck reversed into my tailgate."
+    },
+    "estimated_amount_eur": 2050.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-047-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-048",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-11-02",
+      "type": "mechanical_failure",
+      "description": "Turbo exploded on the highway."
+    },
+    "estimated_amount_eur": 1777,
+    "attachments": [
+      "files/CLM-STRESS-048-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-049",
+    "policy_id": "POL-STRESS-02",
+    "incident": {
+      "date": "2027-01-10",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 1339.21,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-049-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-050",
+    "policy_id": "POL-STRESS-04",
+    "incident": {
+      "date": "2026-08-10",
+      "type": "theft",
+      "description": "Car gone from the parking lot this morning."
+    },
+    "estimated_amount_eur": 14258,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-051",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-08-14",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 5638.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-051-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-052",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-10-08",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 3367.98,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-052-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-053",
+    "policy_id": "POL-STRESS-03",
+    "incident": {
+      "date": "2026-10-19",
+      "type": "collision",
+      "description": "Someone keyed and dented the passenger flank in a car park."
+    },
+    "estimated_amount_eur": 3862.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-053-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-054",
+    "policy_id": "POL-STRESS-01",
+    "incident": {
+      "date": "2026-10-15",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 3202.33,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-054-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-055",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-09-03",
+      "type": "collision",
+      "description": "Hit while parked, the door is broken."
+    },
+    "estimated_amount_eur": 3953.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-055-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-STRESS-056",
+    "policy_id": "POL-STRESS-05",
+    "incident": {
+      "date": "2026-11-08",
+      "type": "collision",
+      "description": "Car was a total wreck when I came back, no idea how."
+    },
+    "estimated_amount_eur": 3873,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-STRESS-056-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]

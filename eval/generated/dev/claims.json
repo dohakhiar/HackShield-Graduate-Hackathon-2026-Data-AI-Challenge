@@ -1,0 +1,830 @@
+[
+  {
+    "claim_id": "CLM-DEV-001",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-05-12",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 3747.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-DEV-001-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-002",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-10-03",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 1899.58,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-003",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-21",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 3988.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-003-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-004",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-02",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 14305,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-004-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-005",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-08-18",
+      "type": "collision",
+      "description": "Rear impact at a red light."
+    },
+    "estimated_amount_eur": 5007.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-005-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-006",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-11-18",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 3079,
+    "attachments": [
+      "files/CLM-DEV-006-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-007",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2027-01-16",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 4274.16,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-007-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-008",
+    "policy_id": "POL-DEV-04",
+    "incident": {
+      "date": "2026-10-10",
+      "type": "theft",
+      "description": "Vehicle stolen from the street."
+    },
+    "estimated_amount_eur": 8616,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-009",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-03",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 3701.89,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-009-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-010",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-06-18",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 1420.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-010-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-011",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-04-25",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 4916.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-011-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-012",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-05-18",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 933.48,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-012-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-013",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-04-08",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 1633.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-013-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-014",
+    "policy_id": "POL-DEV-05",
+    "incident": {
+      "date": "2026-11-06",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 3466,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-014-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-015",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-09-20",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 5856.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-DEV-015-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-016",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 5684.11,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-017",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-06-14",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 1256.76,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-017-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-018",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-10-03",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 9861,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-018-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-019",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-09-05",
+      "type": "collision",
+      "description": "Rear impact at a red light."
+    },
+    "estimated_amount_eur": 1967.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-019-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-020",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-12-16",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 1321,
+    "attachments": [
+      "files/CLM-DEV-020-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-021",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2027-01-13",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 2780.57,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-021-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-022",
+    "policy_id": "POL-DEV-04",
+    "incident": {
+      "date": "2026-04-10",
+      "type": "theft",
+      "description": "Vehicle stolen from the street."
+    },
+    "estimated_amount_eur": 12222,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-023",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-11-15",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 4397.02,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-023-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-024",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-03",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 3740.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-024-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-025",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-09-05",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 3858.17,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-025-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-026",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-11-13",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 734.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-026-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-027",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-11-13",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 2231.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-027-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-028",
+    "policy_id": "POL-DEV-05",
+    "incident": {
+      "date": "2026-11-04",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 2606,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-028-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-029",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-09-25",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 2426.67,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-DEV-029-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-030",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-04-24",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 2165.1,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-031",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-05-12",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 5597.24,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-031-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-032",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-08-21",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 22760,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-032-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-033",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-09-26",
+      "type": "collision",
+      "description": "Choc arriere dans un embouteillage."
+    },
+    "estimated_amount_eur": 5763.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-033-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-034",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-11-02",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 3787,
+    "attachments": [
+      "files/CLM-DEV-034-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-035",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2027-01-19",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 5295.19,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-035-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-036",
+    "policy_id": "POL-DEV-04",
+    "incident": {
+      "date": "2026-05-10",
+      "type": "theft",
+      "description": "Vehicle stolen from the street."
+    },
+    "estimated_amount_eur": 9722,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-037",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-08-09",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 4590.78,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-037-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-038",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-04-26",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 5627.7,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-038-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-039",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-07-11",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 5250.71,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-039-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-040",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-10-25",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 1463.66,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-040-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-041",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-04-16",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 3584.01,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-041-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-042",
+    "policy_id": "POL-DEV-05",
+    "incident": {
+      "date": "2026-10-26",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 4957,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-042-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-043",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-05-07",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 1120.68,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
+      "files/CLM-DEV-043-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-044",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-05",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 2851.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-045",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-05-25",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 5140.7,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-045-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-046",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-08-24",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 6318,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-046-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-047",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-08-19",
+      "type": "collision",
+      "description": "Choc arriere dans un embouteillage."
+    },
+    "estimated_amount_eur": 1617.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-047-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-048",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-11-04",
+      "type": "mechanical_failure",
+      "description": "Engine failure without a collision."
+    },
+    "estimated_amount_eur": 2891,
+    "attachments": [
+      "files/CLM-DEV-048-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-049",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2027-01-13",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 5367.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-049-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-050",
+    "policy_id": "POL-DEV-04",
+    "incident": {
+      "date": "2026-07-10",
+      "type": "theft",
+      "description": "Vehicle stolen from the street."
+    },
+    "estimated_amount_eur": 7329,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-051",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-03",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 2610.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-051-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-052",
+    "policy_id": "POL-DEV-01",
+    "incident": {
+      "date": "2026-07-05",
+      "type": "collision",
+      "description": "Choc lateral gauche lors d'une manoeuvre."
+    },
+    "estimated_amount_eur": 2171.25,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-052-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-053",
+    "policy_id": "POL-DEV-02",
+    "incident": {
+      "date": "2026-04-30",
+      "type": "collision",
+      "description": "Lateral impact while parking."
+    },
+    "estimated_amount_eur": 3237.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-053-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-054",
+    "policy_id": "POL-DEV-03",
+    "incident": {
+      "date": "2026-09-10",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 1174.36,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-054-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-055",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-10-19",
+      "type": "collision",
+      "description": "Side scrape against a pole, left door damaged."
+    },
+    "estimated_amount_eur": 2226.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-055-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-DEV-056",
+    "policy_id": "POL-DEV-05",
+    "incident": {
+      "date": "2026-11-11",
+      "type": "collision",
+      "description": "Major damage reported after an alleged overnight incident."
+    },
+    "estimated_amount_eur": 4400,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-DEV-056-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  }
+]

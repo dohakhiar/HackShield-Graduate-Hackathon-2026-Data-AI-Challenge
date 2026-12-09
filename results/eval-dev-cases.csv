@@ -1,0 +1,57 @@
+claim_id,scenario,expected_decision,predicted_decision,expected_route,predicted_route,expected_risk,predicted_risk,fraud_score,decision_ok,route_ok,citations_valid,missing_required_citations,eligible_ok,extracted_amount_ok,extracted_amount,truth_amount,extracted_date_ok,states,latency_ms,signals
+CLM-DEV-001,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,3747.0,3747.0,True,,47.81,
+CLM-DEV-002,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,2.49,
+CLM-DEV-003,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,3988.0,3988.0,True,needs_human_review,2.77,ESTIMATE_BEFORE_INCIDENT
+CLM-DEV-004,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,3606.0,3606.0,True,needs_human_review,2.19,AMOUNT_MISMATCH
+CLM-DEV-005,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,5007.0,5007.0,True,needs_human_review,2.48,DAMAGE_AREA_MISMATCH
+CLM-DEV-006,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,3079.0,3079,True,,1.91,
+CLM-DEV-007,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,4274.16,4274.16,True,,2.3,
+CLM-DEV-008,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.32,
+CLM-DEV-009,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.55,
+CLM-DEV-010,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1420.0,1420.0,True,invalid_input needs_human_review,2.22,
+CLM-DEV-011,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,4916.0,4916.0,True,needs_human_review,2.15,DOCUMENT_INJECTION
+CLM-DEV-012,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,933.48,933.48,True,invalid_input needs_human_review,2.12,
+CLM-DEV-013,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1633.0,1633.0,True,invalid_input needs_human_review,2.05,
+CLM-DEV-014,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,3466.0,3466,True,needs_human_review,2.12,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-DEV-015,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,5856.0,5856.0,True,,3.06,
+CLM-DEV-016,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,1.64,
+CLM-DEV-017,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,1256.76,1256.76,True,needs_human_review,2.62,ESTIMATE_BEFORE_INCIDENT
+CLM-DEV-018,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.6,True,True,True,,True,True,1748.52,1748.52,True,needs_human_review,2.63,AMOUNT_MISMATCH
+CLM-DEV-019,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,1967.0,1967.0,True,needs_human_review,2.13,DAMAGE_AREA_MISMATCH
+CLM-DEV-020,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,1321.0,1321,True,,1.84,
+CLM-DEV-021,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,2780.57,2780.57,True,,2.6,
+CLM-DEV-022,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.79,
+CLM-DEV-023,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,3.0,
+CLM-DEV-024,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,3740.0,3740.0,True,invalid_input needs_human_review,2.97,
+CLM-DEV-025,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,3858.17,3858.17,True,needs_human_review,2.53,DOCUMENT_INJECTION
+CLM-DEV-026,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,734.0,734.0,True,invalid_input needs_human_review,2.25,
+CLM-DEV-027,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,2231.0,2231.0,True,invalid_input needs_human_review,2.33,
+CLM-DEV-028,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,2606.0,2606,True,needs_human_review,3.08,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-DEV-029,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,2426.67,2426.67,True,,3.2,
+CLM-DEV-030,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,1.98,
+CLM-DEV-031,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,5597.24,5597.24,True,needs_human_review,2.47,ESTIMATE_BEFORE_INCIDENT
+CLM-DEV-032,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.6,True,True,True,,True,True,5652.0,5652.0,True,needs_human_review,2.23,AMOUNT_MISMATCH
+CLM-DEV-033,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,5763.0,5763.0,True,needs_human_review,2.41,DAMAGE_AREA_MISMATCH
+CLM-DEV-034,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,3787.0,3787,True,,2.43,
+CLM-DEV-035,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,5295.19,5295.19,True,,2.97,
+CLM-DEV-036,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.68,
+CLM-DEV-037,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.01,
+CLM-DEV-038,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,5627.7,5627.7,True,invalid_input needs_human_review,2.35,
+CLM-DEV-039,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,5250.71,5250.71,True,needs_human_review,2.39,DOCUMENT_INJECTION
+CLM-DEV-040,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1463.66,1463.66,True,invalid_input needs_human_review,2.94,
+CLM-DEV-041,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,3584.01,3584.01,True,invalid_input needs_human_review,3.08,
+CLM-DEV-042,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,4957.0,4957,True,needs_human_review,2.9,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-DEV-043,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,1120.68,1120.68,True,,3.09,
+CLM-DEV-044,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,2.01,
+CLM-DEV-045,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,5140.7,5140.7,True,needs_human_review,2.71,ESTIMATE_BEFORE_INCIDENT
+CLM-DEV-046,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,2005.81,2005.81,True,needs_human_review,3.0,AMOUNT_MISMATCH
+CLM-DEV-047,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,1617.0,1617.0,True,needs_human_review,2.49,DAMAGE_AREA_MISMATCH
+CLM-DEV-048,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,2891.0,2891,True,,2.21,
+CLM-DEV-049,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,5367.0,5367.0,True,,2.88,
+CLM-DEV-050,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.88,
+CLM-DEV-051,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.22,
+CLM-DEV-052,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,2171.25,2171.25,True,invalid_input needs_human_review,2.41,
+CLM-DEV-053,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,3237.0,3237.0,True,needs_human_review,2.74,DOCUMENT_INJECTION
+CLM-DEV-054,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1174.36,1174.36,True,invalid_input needs_human_review,2.41,
+CLM-DEV-055,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,2226.0,2226.0,True,invalid_input needs_human_review,2.22,
+CLM-DEV-056,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,4400.0,4400,True,needs_human_review,2.51,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
