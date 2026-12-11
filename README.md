@@ -60,28 +60,74 @@ pip install faster-whisper      # declarations orales
 Sans ces modeles, la piece concernee est signalee (`extraction_failed`) et le dossier part en revue humaine.
 Exemples : `python -m vericlaim run samples/voice-contradiction/claim.json` (voir [samples/README.md](samples/README.md)).
 
-## Installation (Windows)
+## Guide d'installation et d'execution pas a pas
 
-Python 3.10 ou plus recent.
+### Prerequis
+- **Python 3.10 ou plus recent** (`python --version`) et **Git** (`git --version`).
+- Optionnel : [Ollama](https://ollama.com) pour les photos reelles et l'explication par LLM.
 
+### 1. Recuperer le projet
 ```powershell
 git clone https://github.com/dohakhiar/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge.git
 cd HackShield-Graduate-Hackathon-2026-Data-AI-Challenge
 git checkout BRANCH_Data-Defenders
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
 ```
 
-(macOS / Linux : `source .venv/bin/activate`.)
+### 2. Creer l'environnement Python
+```powershell
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass   # PowerShell uniquement
+.venv\Scripts\Activate.ps1                                  # cmd : .venv\Scripts\activate.bat
+pip install -r requirements.txt
+```
+macOS / Linux : `source .venv/bin/activate`. La ligne du terminal doit commencer par `(.venv)`.
 
-## Utilisation
+### 3. Verifier que tout fonctionne
+```powershell
+python -m pytest -q            # attendu : 43 passed
+python -m vericlaim run-all    # attendu : 4/4 cas officiels conformes
+```
+Les decisions des 4 cas sont ecrites dans `results/official/` et resumees dans `results/official-summary.json`.
 
-**Interface web (le plus simple)** : double-cliquer sur `start_demo.bat` (Windows), ou :
-
+### 4. Lancer l'interface web
+Double-cliquer sur `start_demo.bat` (Windows), ou :
 ```powershell
 streamlit run app/streamlit_app.py
 ```
+Le navigateur s'ouvre sur http://localhost:8501. Si le port est occupe : `streamlit run app/streamlit_app.py --server.port 8502`.
+
+### 5. Traiter un dossier en ligne de commande
+```powershell
+python -m vericlaim run CLM-SYN-003 --full      # decision + EvidenceStore + agents
+python -m vericlaim run CLM-SYN-001 --letter    # decision + projet de lettre
+python -m vericlaim run samples/voice-contradiction/claim.json
+```
+
+### 6. Relancer l'evaluation complete
+```powershell
+python eval/generate_cases.py      # regenere les 4 jeux (dev, test, stress, unseen)
+python -m vericlaim evaluate       # metriques -> results/EVALUATION_RESULTS.md
+```
+
+### 7. Activer les modeles locaux (optionnel, sans cle API)
+```powershell
+ollama pull qwen2.5vl:3b           # analyse des photos reelles
+pip install faster-whisper         # transcription des declarations orales
+ollama pull qwen2.5:7b-instruct    # explication redigee par LLM
+$env:VERICLAIM_LLM = "ollama"      # ou "litellm" (pip install litellm ; LLM_MODEL=ollama/qwen2.5:7b-instruct)
+python -m vericlaim run CLM-SYN-001
+```
+Sans ces modeles, le projet fonctionne entierement : la piece concernee part simplement en revue humaine.
+
+### Depannage
+| Probleme | Solution |
+|---|---|
+| `Activate.ps1` bloque | lancer d'abord `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` |
+| `python` introuvable | utiliser `py` a la place de `python`, ou reinstaller Python en cochant "Add to PATH" |
+| `ModuleNotFoundError` | verifier que `(.venv)` est actif, puis `pip install -r requirements.txt` |
+| La page web ne s'ouvre pas | ouvrir http://localhost:8501 manuellement |
+
+## Utilisation
 
 | Onglet | Usage |
 |---|---|
