@@ -30,7 +30,7 @@ Evaluation sur 4 jeux generes (64 dossiers chacun, 16 scenarios dont 2 avec decl
 | Precision de la route automatique | 100 % | 100 % | 100 % | **100 %** |
 | Citations valides | 100 % | 100 % | 100 % | 100 % |
 | Revue fraude : precision / rappel | 100 / 100 % | 100 / 100 % | 100 / 100 % | 100 / 55 % |
-| Latence p95 | < 4 ms | < 4 ms | < 4 ms | < 4 ms |
+| Latence p95 (PC portable) | < 35 ms | < 35 ms | < 35 ms | < 35 ms |
 
 - `dev` a servi au reglage ; `test` utilise d'autres formulations et un autre format de devis.
 - `stress` (format anglo-saxon, vocabulaire inconnu) a d'abord donne 67,9 %, puis a servi a corriger les extracteurs.
@@ -232,7 +232,7 @@ conformite de l'implementation au contrat, pas une performance de detection de f
 
 ## Cout et latence
 
-Sans LLM : ~2-3 ms par dossier sur un portable, 0 EUR (tout est local). Avec Ollama (Qwen2.5 7B, local) : quelques
+Sans LLM : 2 a 30 ms par dossier selon la machine, 0 EUR (tout est local). Avec Ollama (Qwen2.5 7B, local) : quelques
 secondes par dossier, 0 EUR d'API ; les jetons sont comptes dans `llm_usage`.
 
 ## Questions de soutenance
