@@ -1,0 +1,12 @@
+{
+  "claim_id": "CLM-VOICE-002",
+  "policy_id": "POL-SYN-AUTO-001",
+  "incident": { "date": "2026-11-17", "type": "collision", "description": "Choc lateral gauche lors d'une manoeuvre de stationnement." },
+  "estimated_amount_eur": 1850,
+  "attachments": [
+    "../../data/sample-claim/damage-left-side.svg",
+    "../../data/sample-claim/repair-estimate.txt",
+    "declaration.transcript.txt"
+  ],
+  "reported_by": "policyholder"
+}

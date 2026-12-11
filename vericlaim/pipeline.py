@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from . import fraud, letter, llm
-from .agents import document_agent, form_agent, image_agent, policy_agent
+from .agents import audio_agent, document_agent, form_agent, image_agent, policy_agent
 from .arbiter import decide
 from .citations import refs_in_text, validate_decision
 from .contract import ClauseIndex, parse_contract, run_reasoner
@@ -54,8 +54,10 @@ def _schema_errors(store: EvidenceStore) -> list[str]:
     except ImportError:  # pydantic validation already ran
         return []
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    v = jsonschema.Draft202012Validator(schema)
-    return [e.message for e in v.iter_errors(store.contract_json())]
+    # works with jsonschema 3.x and 4.x: older versions fall back to draft-07,
+    # which covers every keyword used by the official schema
+    validator_cls = jsonschema.validators.validator_for(schema, default=jsonschema.Draft7Validator)
+    return [e.message for e in validator_cls(schema).iter_errors(store.contract_json())]
 
 
 def run_claim(claim: str | Path | dict | NormalizedClaim,
@@ -83,6 +85,12 @@ def run_claim(claim: str | Path | dict | NormalizedClaim,
             r = image_agent.run_one(att, s)
             return r.evidence_ids, r.state, f"{r.backend} {r.message}".strip()
         jobs.append((f"image_agent:{att.path.name}", img_job))
+
+    for att in [a for a in nc.audios if a.exists and not a.issue]:
+        def audio_job(s, att=att):
+            r = audio_agent.run_one(att, s)
+            return r.evidence_ids, r.state, f"{r.backend} {r.message}".strip()
+        jobs.append((f"audio_agent:{att.path.name}", audio_job))
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda j: _timed(j[0], j[1], nc.claim_id), jobs))

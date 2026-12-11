@@ -21,6 +21,8 @@ SYNTH_DIR = REPO_ROOT / "data" / "synthetic-dataset"
 
 IMAGE_EXT = {".svg", ".png", ".jpg", ".jpeg", ".webp", ".bmp"}
 DOC_EXT = {".txt", ".pdf", ".md"}
+AUDIO_EXT = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".webm"}
+TRANSCRIPT_SUFFIX = ".transcript.txt"  # pre-transcribed voice statement
 MAX_FILE_BYTES = 25 * 1024 * 1024
 
 COVERAGE_ALIASES = {
@@ -39,7 +41,7 @@ COVERAGE_ALIASES = {
 @dataclass
 class Attachment:
     path: Path
-    kind: str  # "image" | "document" | "unknown"
+    kind: str  # "image" | "document" | "audio" | "unknown"
     declared_ref: str
     exists: bool = True
     issue: str | None = None
@@ -82,6 +84,10 @@ class NormalizedClaim:
         return [a for a in self.attachments if a.kind == "image"]
 
     @property
+    def audios(self) -> list[Attachment]:
+        return [a for a in self.attachments if a.kind == "audio"]
+
+    @property
     def documents(self) -> list[Attachment]:
         return [a for a in self.attachments if a.kind == "document"]
 
@@ -109,6 +115,8 @@ def load_claims_file(path: Path | None = None) -> list[dict[str, Any]]:
 
 def _classify(path: Path, declared_type: str | None) -> str:
     ext = path.suffix.lower()
+    if ext in AUDIO_EXT or path.name.lower().endswith(TRANSCRIPT_SUFFIX) or declared_type == "audio":
+        return "audio"
     if ext in IMAGE_EXT:
         return "image"
     if ext in DOC_EXT:

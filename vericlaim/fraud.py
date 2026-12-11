@@ -95,6 +95,33 @@ def detect_signals(store: EvidenceStore) -> list[FraudSignal]:
                 description="Les zones du devis ne correspondent pas aux dommages visibles sur les photos.",
                 evidence_ids=[est_zone.evidence_id] + [e.evidence_id for e in damaged_imgs]))
 
+    # 3b. voice statement vs written declaration (multimodal cross-check)
+    for a in store.by_source("audio"):
+        spoken = set(a.attributes.get("areas", []))
+        if desc and declared_areas and spoken and not (spoken & declared_areas):
+            sig.append(FraudSignal(
+                code="AUDIO_FORM_MISMATCH", material=True, weight=0.5,
+                description=(f"Declaration orale : choc {_fr(spoken)} ; formulaire : choc {_fr(declared_areas)}."),
+                evidence_ids=[a.evidence_id, desc.evidence_id]))
+        elif spoken and observed and not (spoken & observed):
+            sig.append(FraudSignal(
+                code="AUDIO_PHOTO_MISMATCH", material=True, weight=0.5,
+                description="La zone decrite a l'oral ne correspond pas aux dommages visibles sur les photos.",
+                evidence_ids=[a.evidence_id] + [e.evidence_id for e in damaged_imgs]))
+        if a.attributes.get("vague_terms"):
+            sig.append(FraudSignal(
+                code="VAGUE_AUDIO_STATEMENT", weight=0.1,
+                description=f"Declaration orale vague : {', '.join(a.attributes['vague_terms'])}.",
+                evidence_ids=[a.evidence_id]))
+        if inc and a.attributes.get("dates"):
+            spoken_dates = {d if "-" in d else "-".join(reversed(d.split("/"))) for d in a.attributes["dates"]}
+            if inc.attributes["incident_date"] not in spoken_dates:
+                sig.append(FraudSignal(
+                    code="AUDIO_DATE_MISMATCH", material=True, weight=0.55,
+                    description=(f"Date citee a l'oral ({', '.join(sorted(spoken_dates))}) differente de la "
+                                 f"date declaree ({inc.attributes['incident_date']})."),
+                    evidence_ids=[a.evidence_id, inc.evidence_id]))
+
     # 4. declared severity vs observed severity (soft)
     if desc and desc.attributes.get("declared_severity") and damaged_imgs:
         worst = max(damaged_imgs, key=lambda e: SEVERITY_RANK.get(e.attributes.get("severity", "none"), 0))
@@ -124,13 +151,18 @@ def detect_signals(store: EvidenceStore) -> list[FraudSignal]:
                 evidence_ids=[inc.evidence_id, period.evidence_id]))
 
     # 7. instructions hidden in a document (material: possible tampering)
-    for e in store.by_source("pdf"):
-        if e.evidence_id.startswith("ev-pdf-suspicious-instructions"):
+    for e in store.by_source("pdf") + store.by_source("audio"):
+        if "suspicious-instructions" in e.evidence_id:
             sig.append(FraudSignal(
                 code="DOCUMENT_INJECTION", material=True, weight=0.5,
                 description="Un document contient des instructions adressees au systeme (falsification possible).",
                 evidence_ids=[e.evidence_id]))
     return sig
+
+
+def _fr(areas: set[str]) -> str:
+    names = {"front": "avant", "rear": "arriere", "side": "lateral"}
+    return " / ".join(names.get(a, a) for a in sorted(areas))
 
 
 def _view_area(view: str | None) -> str:
@@ -159,6 +191,7 @@ def run(store: EvidenceStore) -> list[FraudSignal]:
     store.fraud.score = score
     store.fraud.signals = [f"[{s.code}] {s.description} (preuves: {', '.join(s.evidence_ids)})" for s in signals]
     material = [s for s in signals if s.material]
-    store.consistency.issues = [s.description for s in signals if s.code not in ("VAGUE_DESCRIPTION", "RECENT_POLICY")]
+    store.consistency.issues = [s.description for s in signals
+                                if s.code not in ("VAGUE_DESCRIPTION", "VAGUE_AUDIO_STATEMENT", "RECENT_POLICY")]
     store.consistency.status = "inconsistent" if material else ("ambiguous" if store.consistency.issues else "consistent")
     return signals
