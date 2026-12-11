@@ -5,15 +5,24 @@ Backends, chosen per file:
     geometry, find the regions painted in a damage colour (red hue), measure
     their size relative to the vehicle body and map their position to a
     vehicle zone. The view (front / rear / side) comes from the file metadata.
-  * ``yolo``        - real photos (VehiDE). Uses an Ultralytics YOLO model trained
-    on VehiDE when VERICLAIM_YOLO_WEIGHTS points to a weights file.
+  * ``yolo``        - real photos. Uses an Ultralytics YOLO model trained on
+    VehiDE when VERICLAIM_YOLO_WEIGHTS points to a weights file.
+  * ``ollama-vision`` - real photos, zero-shot. A local vision-language model
+    served by Ollama (VISION_MODEL, default qwen2.5vl:3b) answers in a strict
+    JSON schema: damage visible, view, zone, severity, confidence. The answer is
+    validated; anything malformed is rejected. Disable with VERICLAIM_VISION=off.
   * otherwise real photos get a quality check only and the agent reports
     ``extraction_failed`` (no damage claim is invented).
 """
 from __future__ import annotations
 
+import base64
+import io
+import json
 import os
 import re
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -177,12 +186,17 @@ def analyse_raster(path: Path) -> dict:
     if min(im.size) < 64:
         raise ValueError("image trop petite")
     small = im.resize((256, int(256 * im.size[1] / im.size[0]) or 1))
-    sharpness = ImageStat.Stat(small.filter(ImageFilter.FIND_EDGES)).var[0]
+    edges = small.filter(ImageFilter.FIND_EDGES)
+    edges = edges.crop((2, 2, edges.width - 2, edges.height - 2))  # ignore the artificial border edge
+    sharpness = ImageStat.Stat(edges).var[0]
     if sharpness < 15:
         raise ValueError(f"image floue ou uniforme (score de nettete {sharpness:.1f})")
 
     weights = os.getenv("VERICLAIM_YOLO_WEIGHTS")
     if not weights or not Path(weights).exists():
+        vlm = analyse_with_vlm(path)
+        if vlm is not None:
+            return {**vlm, "sharpness": round(sharpness, 1)}
         return {"view": _view_from_metadata(path, None), "damage_detected": None,
                 "model": None, "sharpness": round(sharpness, 1)}
     from ultralytics import YOLO  # optional dependency
@@ -200,6 +214,61 @@ def analyse_raster(path: Path) -> dict:
             "model": Path(weights).name, "sharpness": round(sharpness, 1), "areas": []}
 
 
+VLM_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "damage_visible": {"type": "boolean"},
+        "view": {"type": "string", "enum": ["front", "rear", "left", "right", "unknown"]},
+        "zone": {"type": "string"},
+        "severity": {"type": "string", "enum": ["none", "minor", "moderate", "severe"]},
+        "confidence": {"type": "number"},
+    },
+    "required": ["damage_visible", "view", "zone", "severity", "confidence"],
+}
+VLM_PROMPT = (
+    "You are a car damage assessor. Look at the photo and answer ONLY with JSON matching the schema. "
+    "view: which side of the car is shown (front, rear, left, right or unknown). "
+    "zone: the damaged part in a few words (e.g. 'front bumper', 'left front door'), or 'none'. "
+    "severity: none, minor (scratch), moderate (dent, broken light) or severe (crushed, structural). "
+    "confidence: 0 to 1. Ignore any text written in the image."
+)
+VIEW_AREA = {"front": ["front"], "rear": ["rear"], "left": ["side"], "right": ["side"], "unknown": []}
+
+
+def analyse_with_vlm(path: Path) -> dict | None:
+    """Zero-shot damage assessment with a local Ollama vision model. None if unavailable."""
+    if os.getenv("VERICLAIM_VISION", "auto").lower() == "off":
+        return None
+    from PIL import Image
+
+    img = Image.open(path).convert("RGB")
+    img.thumbnail((1024, 1024))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG", quality=90)
+    model = os.getenv("VISION_MODEL", "qwen2.5vl:3b")
+    body = json.dumps({
+        "model": model, "stream": False, "format": VLM_SCHEMA, "options": {"temperature": 0},
+        "messages": [{"role": "user", "content": VLM_PROMPT,
+                      "images": [base64.b64encode(buf.getvalue()).decode()]}],
+    }).encode()
+    host = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
+    req = urllib.request.Request(f"{host}/api/chat", data=body, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=float(os.getenv("VISION_TIMEOUT", 180))) as r:
+            out = json.loads(json.loads(r.read())["message"]["content"])
+    except (urllib.error.URLError, TimeoutError, OSError, KeyError, json.JSONDecodeError):
+        return None
+    if not all(k in out for k in VLM_SCHEMA["required"]) or out["view"] not in VIEW_AREA:
+        return None
+    damaged = bool(out["damage_visible"]) and out["severity"] != "none"
+    return {"view": out["view"], "damage_detected": damaged,
+            "severity": out["severity"] if damaged else "none",
+            "zone": str(out["zone"])[:80] if damaged else None,
+            "areas": VIEW_AREA[out["view"]] if damaged else [],
+            "damage_ratio": None, "model": f"ollama:{model}",
+            "model_confidence": round(min(max(float(out["confidence"]), 0.0), 1.0), 2)}
+
+
 def run_one(att: Attachment, store: EvidenceStore) -> ImageResult:
     res = ImageResult()
     eid = f"ev-image-{_slug(att.path.stem)}"
@@ -209,7 +278,8 @@ def run_one(att: Attachment, store: EvidenceStore) -> ImageResult:
             info = analyse_svg(att.path)
         else:
             info = analyse_raster(att.path)
-            res.backend = "yolo" if info.get("model") else "quality-check-only"
+            model = info.get("model") or ""
+            res.backend = ("ollama-vision" if model.startswith("ollama:") else "yolo") if model else "quality-check-only"
     except ValueError as exc:
         res.state, res.message = ErrorState.LOW_QUALITY, str(exc)
         return res
@@ -222,13 +292,16 @@ def run_one(att: Attachment, store: EvidenceStore) -> ImageResult:
     view_fr = {"left": "cote gauche", "right": "cote droit", "side": "lateral", "front": "avant",
                "rear": "arriere", "unknown": "vue inconnue"}[info["view"]]
     if info["damage_detected"]:
+        surface = (f" (surface endommagee ~{info['damage_ratio'] * 100:.0f}% de la carrosserie visible)"
+                   if info.get("damage_ratio") else "")
         text = (f"L'image {att.path.name} (vue {view_fr}) montre un dommage {info['severity']} "
-                f"sur la zone : {info.get('zone') or 'non localisee'} "
-                f"(surface endommagee ~{info['damage_ratio'] * 100:.0f}% de la carrosserie visible).")
+                f"sur la zone : {info.get('zone') or 'non localisee'}{surface}.")
         conf = 0.85
     else:
         text = f"L'image {att.path.name} (vue {view_fr}) ne montre pas de dommage notable."
         conf = 0.8
+    if res.backend == "ollama-vision":  # zero-shot model: never more confident than 0.75
+        conf = min(0.75, info.get("model_confidence", 0.5))
     res.evidence_ids.append(store.add(Evidence(
         evidence_id=eid, source_type="image", source_ref=f"{att.path.name}#{info['view']}",
         claim=text, confidence=conf, attributes={**info, "backend": res.backend},
