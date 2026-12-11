@@ -269,7 +269,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.45,
+      "duration_ms": 0.65,
       "evidence_ids": [
         "ev-form-incident-date",
         "ev-form-incident-type",
@@ -283,7 +283,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.05,
+      "duration_ms": 0.02,
       "evidence_ids": [
         "ev-policy-coverage",
         "ev-policy-period",
@@ -295,7 +295,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 1.56,
+      "duration_ms": 0.98,
       "evidence_ids": [
         "ev-pdf-estimate-amount",
         "ev-pdf-estimate-date",
@@ -308,7 +308,7 @@
       "status": "ok",
       "state": null,
       "message": "svg-vector",
-      "duration_ms": 9.21,
+      "duration_ms": 1.25,
       "evidence_ids": [
         "ev-image-damage-left-side"
       ]
@@ -318,7 +318,7 @@
       "status": "ok",
       "state": null,
       "message": "{\"coverage\": \"C-01\", \"period\": \"C-01\", \"evidence\": \"C-03\", \"fraud\": \"C-04\", \"deductible\": \"C-05\"}",
-      "duration_ms": 0.91,
+      "duration_ms": 0.7,
       "evidence_ids": []
     },
     {
@@ -326,7 +326,7 @@
       "status": "ok",
       "state": null,
       "message": "score=0.0",
-      "duration_ms": 0.07,
+      "duration_ms": 0.06,
       "evidence_ids": []
     },
     {
@@ -334,7 +334,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.32,
+      "duration_ms": 0.28,
       "evidence_ids": []
     }
   ],
@@ -349,7 +349,7 @@
   "rejected_outputs": [],
   "explanation_source": "template",
   "letter": "VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire\n\nObjet : votre declaration de sinistre CLM-SYN-001\n\nMadame, Monsieur,\n\nNous avons le plaisir de vous informer que votre sinistre est pris en charge. Le montant de l'indemnisation s'eleve a 1550.00 EUR, franchise contractuelle deduite.\n\nReferences contractuelles : C-01, C-05.\n\nNous restons a votre disposition.\n\nLe service sinistres",
-  "latency_ms": 430.32,
+  "latency_ms": 41.8,
   "llm_usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0

@@ -176,7 +176,8 @@ def to_markdown(all_m: list[dict], retr: dict) -> str:
     L = ["# Resultats d'evaluation VeriClaim", "",
          "Genere par `python -m vericlaim evaluate`. `dev` a servi a regler les regles ; `test` (graine et formulations "
          "differentes) n'a jamais servi au reglage ; `stress` utilise volontairement des formulations et un format de devis "
-         "inconnus pour mesurer les limites des extracteurs.", "",
+         "inconnus ; il a ensuite servi a corriger les extracteurs. `unseen` a ete ecrit apres cette correction et "
+         "n'a jamais servi au reglage : c'est la mesure de generalisation la plus honnete.", "",
          "| Metrique | " + " | ".join(m["split"] for m in all_m) + " |",
          "|---|" + "---:|" * len(all_m)]
 
@@ -220,7 +221,7 @@ def to_markdown(all_m: list[dict], retr: dict) -> str:
 
 
 def main(splits: list[str] | None = None, use_llm: bool = False) -> int:
-    splits = splits or ["dev", "test", "stress"]
+    splits = splits or ["dev", "test", "stress", "unseen"]
     if not all((GEN / s / "claims.json").exists() for s in splits):
         from eval.generate_cases import main as gen
         gen()

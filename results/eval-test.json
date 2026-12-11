@@ -1,13 +1,13 @@
 {
   "split": "test",
-  "n_cases": 56,
+  "n_cases": 64,
   "decision_accuracy": 1.0,
   "route_accuracy": 1.0,
   "joint_accuracy": 1.0,
   "automatic_route_precision": 1.0,
   "review_route_precision": 1.0,
-  "human_review_rate_predicted": 0.7142857142857143,
-  "human_review_rate_expected": 0.7142857142857143,
+  "human_review_rate_predicted": 0.6875,
+  "human_review_rate_expected": 0.6875,
   "citation_validity_rate": 1.0,
   "required_citation_recall": 1.0,
   "eligible_amount_exact": 1.0,
@@ -17,36 +17,37 @@
     "precision": 1.0,
     "recall": 1.0,
     "f1": 1.0,
-    "tp": 16,
+    "tp": 20,
     "fp": 0,
     "fn": 0,
-    "tn": 40
+    "tn": 44
   },
   "fraud_score_mean": {
-    "autre": 0.042,
-    "fraud_review attendu": 0.531
+    "autre": 0.038,
+    "fraud_review attendu": 0.585
   },
   "route_confusion": {
     "automatic": {
-      "automatic": 16
+      "automatic": 20
     },
     "human_review": {
       "human_review": 24
     },
     "fraud_review": {
-      "fraud_review": 16
+      "fraud_review": 20
     }
   },
-  "latency_ms_mean": 2.38,
-  "latency_ms_p95": 3.49,
+  "latency_ms_mean": 11.71,
+  "latency_ms_p95": 20.47,
   "agent_failure_rate": {
     "form_agent": 0.0,
-    "policy_agent": 0.071,
-    "document_agent": 0.083,
+    "policy_agent": 0.062,
+    "document_agent": 0.071,
     "image_agent": 0.0,
     "contract_reasoner": 0.0,
     "fraud_aggregator": 0.0,
-    "arbiter": 0.0
+    "arbiter": 0.0,
+    "audio_agent": 0.0
   },
   "accuracy_by_scenario": {
     "area_mismatch": "4/4",
@@ -62,7 +63,9 @@
     "prompt_injection": "4/4",
     "soft_signals": "4/4",
     "uncovered_type": "4/4",
-    "unknown_policy": "4/4"
+    "unknown_policy": "4/4",
+    "voice_consistent": "4/4",
+    "voice_contradiction": "4/4"
   },
   "errors": [],
   "llm": false,

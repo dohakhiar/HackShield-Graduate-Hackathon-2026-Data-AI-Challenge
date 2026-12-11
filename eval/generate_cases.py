@@ -63,6 +63,31 @@ WORDING = {
         "amount_fmt": lambda a: f"{a:,.2f}",  # "2,340.50"
         "date_fmt": lambda d: d.strftime("%b %d, %Y"),  # "Nov 18, 2026"
     },
+    # "unseen": written AFTER the extractor fix on "stress" and never used for tuning.
+    "unseen": {
+        "side": ["Accrochage avec un scooter cote passager.", "My neighbour reversed into the driver door.",
+                 "Rayure profonde sur tout le flanc gauche."],
+        "rear": ["Un bus a percute l'arriere du vehicule.", "Shunted from behind on the motorway."],
+        "vague_severe": ["Vehicle heavily damaged, discovered the next day, circumstances unknown."],
+        "mechanical": ["Courroie de distribution cassee, moteur hors service."],
+        "theft": ["Voiture volee sur le parking de la gare."],
+        "zone": "porte AVG + aile AVG",
+        "estimate": ("CARROSSERIE FICTIVE - ESTIMATION\nNo dossier: CF-{n}\nElements: {zone}\n"
+                     "TOTAL A PAYER {amount} EUR\nFait le {date}\n"),
+        "amount_fmt": lambda a: f"{a:,.2f}".replace(",", "X").replace(".", ",").replace("X", "."),  # 2.340,50
+        "date_fmt": lambda d: d.strftime("%d.%m.%Y"),
+    },
+}
+
+VOICE = {
+    "dev": {"consistent": ["Le {date}, j'ai accroche un poteau avec la portiere gauche en me garant."],
+            "contradiction": ["Le {date}, on m'a percute a l'arriere au feu rouge, le coffre est abime."]},
+    "test": {"consistent": ["I scraped the left door on a pillar in the car park on {date}."],
+             "contradiction": ["On {date} a van hit me from the rear, the trunk is damaged."]},
+    "stress": {"consistent": ["Hit the driver door on a post on {date}, nothing else."],
+               "contradiction": ["Got rear-ended on {date}, the tailgate is smashed."]},
+    "unseen": {"consistent": ["Je confirme : portiere gauche rayee contre un mur, le {date}."],
+               "contradiction": ["C'etait le {date}, un bus a embouti l'arriere de ma voiture."]},
 }
 
 TYPES = {"side": "collision", "rear": "collision", "vague_severe": "collision",
@@ -85,7 +110,7 @@ def make_policies(rng: random.Random, split: str) -> list[dict]:
 
 
 def main(seeds: dict[str, int] | None = None, n_per_scenario: int = 4) -> None:
-    seeds = seeds or {"dev": 7, "test": 2026, "stress": 99}
+    seeds = seeds or {"dev": 7, "test": 2026, "stress": 99, "unseen": 31337}
     for split, seed in seeds.items():
         rng = random.Random(seed)
         W = WORDING[split]
@@ -207,6 +232,23 @@ def main(seeds: dict[str, int] | None = None, n_per_scenario: int = 4) -> None:
             est = {"amount": amt, "date": inc + timedelta(days=2)}
             c = new_claim("x", "vague_severe", pid, inc, amt, ["damage-left-side.svg"], est)
             label(c, "soft_signals", "undetermined", "human_review", "medium", ["C-04"], est=est)
+
+            # 15. voice statement consistent with the form
+            pid, inc, amt, est = base()
+            c = new_claim("x", "side", pid, inc, amt, ["damage-left-side.svg"], est)
+            t = d / "files" / f"{c['claim_id']}.transcript.txt"
+            t.write_text(rng.choice(VOICE[split]["consistent"]).format(date=inc.isoformat()), encoding="utf-8")
+            c["attachments"].append(f"files/{t.name}")
+            label(c, "voice_consistent", "covered", "automatic", "low", ["C-01", "C-05"],
+                  max(0.0, amt - P[pid]["deductible_eur"]), est)
+            # 16. voice statement contradicting the form (area and date)
+            pid, inc, amt, est = base()
+            c = new_claim("x", "side", pid, inc, amt, ["damage-left-side.svg"], est)
+            t = d / "files" / f"{c['claim_id']}.transcript.txt"
+            t.write_text(rng.choice(VOICE[split]["contradiction"]).format(
+                date=(inc - timedelta(days=rng.randint(3, 12))).isoformat()), encoding="utf-8")
+            c["attachments"].append(f"files/{t.name}")
+            label(c, "voice_contradiction", "undetermined", "fraud_review", "high", ["C-04"], est=est)
 
         (d / "claims.json").write_text(json.dumps(claims, ensure_ascii=False, indent=2), encoding="utf-8")
         (d / "policies.json").write_text(json.dumps(policies, ensure_ascii=False, indent=2), encoding="utf-8")

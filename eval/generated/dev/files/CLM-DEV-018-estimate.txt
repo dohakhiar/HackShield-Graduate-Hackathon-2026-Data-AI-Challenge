@@ -1,6 +1,0 @@
-DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
-Reference: DEV-18
-Vehicule: modele fictif VC-01
-Zone: aile avant gauche et portiere avant gauche
-Montant total TTC: 1748.52 EUR
-Date du devis: 2026-10-04

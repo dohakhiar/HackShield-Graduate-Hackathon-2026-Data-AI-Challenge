@@ -322,7 +322,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.17,
+      "duration_ms": 0.12,
       "evidence_ids": [
         "ev-form-incident-date",
         "ev-form-incident-type",
@@ -336,7 +336,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.04,
+      "duration_ms": 0.02,
       "evidence_ids": [
         "ev-policy-coverage",
         "ev-policy-period",
@@ -348,7 +348,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.59,
+      "duration_ms": 0.32,
       "evidence_ids": [
         "ev-pdf-estimate-amount",
         "ev-pdf-estimate-date",
@@ -361,7 +361,7 @@
       "status": "ok",
       "state": null,
       "message": "svg-vector",
-      "duration_ms": 0.87,
+      "duration_ms": 0.23,
       "evidence_ids": [
         "ev-image-damage-left-side"
       ]
@@ -371,7 +371,7 @@
       "status": "ok",
       "state": null,
       "message": "{\"coverage\": \"C-01\", \"period\": \"C-01\", \"evidence\": \"C-03\", \"fraud\": \"C-04\", \"deductible\": \"C-05\"}",
-      "duration_ms": 0.25,
+      "duration_ms": 0.21,
       "evidence_ids": []
     },
     {
@@ -379,7 +379,7 @@
       "status": "ok",
       "state": null,
       "message": "score=0.878",
-      "duration_ms": 0.08,
+      "duration_ms": 0.06,
       "evidence_ids": []
     },
     {
@@ -387,7 +387,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.25,
+      "duration_ms": 0.18,
       "evidence_ids": []
     }
   ],
@@ -402,7 +402,7 @@
   "rejected_outputs": [],
   "explanation_source": "template",
   "letter": "VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire\n\nObjet : votre declaration de sinistre CLM-SYN-003\n\nMadame, Monsieur,\n\nVotre dossier necessite des verifications complementaires avant toute decision. Un gestionnaire pourra vous contacter pour obtenir des precisions.\n\nReferences contractuelles : C-01, C-04.\n\nNous restons a votre disposition.\n\nLe service sinistres",
-  "latency_ms": 5.15,
+  "latency_ms": 2.53,
   "llm_usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0

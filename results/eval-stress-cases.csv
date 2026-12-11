@@ -1,57 +1,65 @@
 claim_id,scenario,expected_decision,predicted_decision,expected_route,predicted_route,expected_risk,predicted_risk,fraud_score,decision_ok,route_ok,citations_valid,missing_required_citations,eligible_ok,extracted_amount_ok,extracted_amount,truth_amount,extracted_date_ok,states,latency_ms,signals
-CLM-STRESS-001,clean_covered,covered,undetermined,automatic,human_review,low,unknown,0.0,False,False,True,C-01 C-05,False,False,,4703.34,False,extraction_failed needs_human_review,2.46,
-CLM-STRESS-002,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,1.67,
-CLM-STRESS-003,estimate_before_incident,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,4285.0,False,extraction_failed needs_human_review,2.65,
-CLM-STRESS-004,inflated_amount,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,2308.0,False,extraction_failed needs_human_review,2.08,
-CLM-STRESS-005,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,False,,1036.0,False,extraction_failed needs_human_review,2.05,DAMAGE_AREA_MISMATCH
-CLM-STRESS-006,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,1491,False,extraction_failed,2.03,
-CLM-STRESS-007,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,5594.0,False,extraction_failed,2.12,
-CLM-STRESS-008,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.18,
-CLM-STRESS-009,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.03,
-CLM-STRESS-010,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,4775.14,False,extraction_failed invalid_input needs_human_review,2.26,
-CLM-STRESS-011,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,False,,4590.0,False,extraction_failed needs_human_review,2.59,DOCUMENT_INJECTION
-CLM-STRESS-012,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,4892.0,False,extraction_failed invalid_input needs_human_review,2.11,
-CLM-STRESS-013,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,1472.0,False,extraction_failed invalid_input needs_human_review,2.03,
-CLM-STRESS-014,soft_signals,undetermined,undetermined,human_review,fraud_review,medium,high,0.66,True,False,True,,True,False,,2597,False,extraction_failed needs_human_review,2.32,DAMAGE_AREA_MISMATCH SEVERITY_MISMATCH RECENT_POLICY
-CLM-STRESS-015,clean_covered,covered,undetermined,automatic,human_review,low,unknown,0.0,False,False,True,C-01 C-05,False,False,,2223.0,False,extraction_failed needs_human_review,2.86,
-CLM-STRESS-016,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,2.04,
-CLM-STRESS-017,estimate_before_incident,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,4291.19,False,extraction_failed needs_human_review,2.5,
-CLM-STRESS-018,inflated_amount,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,1824.0,False,extraction_failed needs_human_review,2.23,
-CLM-STRESS-019,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,False,,3366.0,False,extraction_failed needs_human_review,2.22,DAMAGE_AREA_MISMATCH
-CLM-STRESS-020,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,2873,False,extraction_failed,2.31,
-CLM-STRESS-021,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,623.0,False,extraction_failed,2.75,
-CLM-STRESS-022,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.55,
-CLM-STRESS-023,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.42,
-CLM-STRESS-024,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,3321.25,False,extraction_failed invalid_input needs_human_review,1.96,
-CLM-STRESS-025,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,False,,2480.0,False,extraction_failed needs_human_review,2.43,DOCUMENT_INJECTION
-CLM-STRESS-026,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,3172.0,False,extraction_failed invalid_input needs_human_review,2.07,
-CLM-STRESS-027,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,3396.62,False,extraction_failed invalid_input needs_human_review,2.02,
-CLM-STRESS-028,soft_signals,undetermined,undetermined,human_review,fraud_review,medium,high,0.66,True,False,True,,True,False,,3577,False,extraction_failed needs_human_review,2.17,DAMAGE_AREA_MISMATCH SEVERITY_MISMATCH RECENT_POLICY
-CLM-STRESS-029,clean_covered,covered,undetermined,automatic,human_review,low,unknown,0.0,False,False,True,C-01 C-05,False,False,,968.83,False,extraction_failed needs_human_review,2.43,
-CLM-STRESS-030,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,1.71,
-CLM-STRESS-031,estimate_before_incident,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,1673.0,False,extraction_failed needs_human_review,1.88,
-CLM-STRESS-032,inflated_amount,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,5284.62,False,extraction_failed needs_human_review,1.85,
-CLM-STRESS-033,area_mismatch,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,5901.62,False,extraction_failed needs_human_review,2.12,
-CLM-STRESS-034,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,1977,False,extraction_failed,1.87,
-CLM-STRESS-035,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,1270.81,False,extraction_failed,2.57,
-CLM-STRESS-036,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.34,
-CLM-STRESS-037,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.15,
-CLM-STRESS-038,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,1605.4,False,extraction_failed invalid_input needs_human_review,2.25,
-CLM-STRESS-039,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,False,,3269.08,False,extraction_failed needs_human_review,2.19,DOCUMENT_INJECTION
-CLM-STRESS-040,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,5740.91,False,extraction_failed invalid_input needs_human_review,1.91,
-CLM-STRESS-041,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,2612.42,False,extraction_failed invalid_input needs_human_review,1.84,
-CLM-STRESS-042,soft_signals,undetermined,undetermined,human_review,fraud_review,medium,high,0.66,True,False,True,,True,False,,2444,False,extraction_failed needs_human_review,2.01,DAMAGE_AREA_MISMATCH SEVERITY_MISMATCH RECENT_POLICY
-CLM-STRESS-043,clean_covered,covered,undetermined,automatic,human_review,low,unknown,0.0,False,False,True,C-01 C-05,False,False,,1504.0,False,extraction_failed needs_human_review,3.17,
-CLM-STRESS-044,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,2.11,
-CLM-STRESS-045,estimate_before_incident,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,5255.0,False,extraction_failed needs_human_review,2.2,
-CLM-STRESS-046,inflated_amount,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,3636.0,False,extraction_failed needs_human_review,2.2,
-CLM-STRESS-047,area_mismatch,undetermined,undetermined,fraud_review,human_review,high,unknown,0.0,True,False,True,C-04,True,False,,2050.0,False,extraction_failed needs_human_review,2.41,
-CLM-STRESS-048,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,1777,False,extraction_failed,1.94,
-CLM-STRESS-049,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,False,,1339.21,False,extraction_failed,2.22,
-CLM-STRESS-050,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.31,
-CLM-STRESS-051,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,2.59,
-CLM-STRESS-052,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,3367.98,False,extraction_failed invalid_input needs_human_review,2.61,
-CLM-STRESS-053,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,False,,3862.0,False,extraction_failed needs_human_review,2.82,DOCUMENT_INJECTION
-CLM-STRESS-054,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,3202.33,False,extraction_failed invalid_input needs_human_review,2.34,
-CLM-STRESS-055,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,False,,3953.0,False,extraction_failed invalid_input needs_human_review,2.59,
-CLM-STRESS-056,soft_signals,undetermined,undetermined,human_review,fraud_review,medium,high,0.66,True,False,True,,True,False,,3873,False,extraction_failed needs_human_review,2.45,DAMAGE_AREA_MISMATCH SEVERITY_MISMATCH RECENT_POLICY
+CLM-STRESS-001,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,4703.34,4703.34,True,,16.89,
+CLM-STRESS-002,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,5.45,
+CLM-STRESS-003,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,4285.0,4285.0,True,needs_human_review,6.18,ESTIMATE_BEFORE_INCIDENT
+CLM-STRESS-004,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.6,True,True,True,,True,True,2308.0,2308.0,True,needs_human_review,7.89,AMOUNT_MISMATCH
+CLM-STRESS-005,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,1036.0,1036.0,True,needs_human_review,14.46,DAMAGE_AREA_MISMATCH
+CLM-STRESS-006,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,1491.0,1491,True,,3.6,
+CLM-STRESS-007,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,5594.0,5594.0,True,,16.87,
+CLM-STRESS-008,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,1.8,
+CLM-STRESS-009,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,3.23,
+CLM-STRESS-010,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,4775.14,4775.14,True,invalid_input needs_human_review,3.66,
+CLM-STRESS-011,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,4590.0,4590.0,True,needs_human_review,16.49,DOCUMENT_INJECTION
+CLM-STRESS-012,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,4892.0,4892.0,True,invalid_input needs_human_review,22.52,
+CLM-STRESS-013,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1472.0,1472.0,True,invalid_input needs_human_review,13.79,
+CLM-STRESS-014,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,2597.0,2597,True,needs_human_review,16.2,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-STRESS-015,voice_consistent,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,2223.0,2223.0,True,,20.46,
+CLM-STRESS-016,voice_contradiction,undetermined,undetermined,fraud_review,fraud_review,high,high,0.775,True,True,True,,True,True,1267.47,1267.47,True,needs_human_review,15.52,AUDIO_FORM_MISMATCH AUDIO_DATE_MISMATCH
+CLM-STRESS-017,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,2406.49,2406.49,True,,27.0,
+CLM-STRESS-018,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,379.82,
+CLM-STRESS-019,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,3430.0,3430.0,True,needs_human_review,321.49,ESTIMATE_BEFORE_INCIDENT
+CLM-STRESS-020,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,623.0,623.0,True,needs_human_review,11.45,AMOUNT_MISMATCH
+CLM-STRESS-021,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,5941.69,5941.69,True,needs_human_review,36.02,DAMAGE_AREA_MISMATCH
+CLM-STRESS-022,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,2410.0,2410,True,,21.94,
+CLM-STRESS-023,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,1859.91,1859.91,True,,10.32,
+CLM-STRESS-024,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,4.84,
+CLM-STRESS-025,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,17.06,
+CLM-STRESS-026,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,3172.0,3172.0,True,invalid_input needs_human_review,19.43,
+CLM-STRESS-027,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,3396.62,3396.62,True,needs_human_review,21.2,DOCUMENT_INJECTION
+CLM-STRESS-028,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,847.28,847.28,True,invalid_input needs_human_review,9.83,
+CLM-STRESS-029,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,2559.79,2559.79,True,invalid_input needs_human_review,7.97,
+CLM-STRESS-030,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,2535.0,2535,True,needs_human_review,23.41,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-STRESS-031,voice_consistent,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,1451.0,1451.0,True,,21.44,
+CLM-STRESS-032,voice_contradiction,undetermined,undetermined,fraud_review,fraud_review,high,high,0.775,True,True,True,,True,True,3538.19,3538.19,True,needs_human_review,25.27,AUDIO_FORM_MISMATCH AUDIO_DATE_MISMATCH
+CLM-STRESS-033,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,941.0,941.0,True,,22.76,
+CLM-STRESS-034,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,7.81,
+CLM-STRESS-035,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,1328.0,1328.0,True,needs_human_review,10.96,ESTIMATE_BEFORE_INCIDENT
+CLM-STRESS-036,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,3428.0,3428.0,True,needs_human_review,32.58,AMOUNT_MISMATCH
+CLM-STRESS-037,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,5440.0,5440.0,True,needs_human_review,22.25,DAMAGE_AREA_MISMATCH
+CLM-STRESS-038,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,3294.0,3294,True,,10.36,
+CLM-STRESS-039,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,4876.75,4876.75,True,,25.08,
+CLM-STRESS-040,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,5.95,
+CLM-STRESS-041,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,23.17,
+CLM-STRESS-042,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,5070.52,5070.52,True,invalid_input needs_human_review,22.62,
+CLM-STRESS-043,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,4861.0,4861.0,True,needs_human_review,8.27,DOCUMENT_INJECTION
+CLM-STRESS-044,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1926.0,1926.0,True,invalid_input needs_human_review,8.59,
+CLM-STRESS-045,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,5147.0,5147.0,True,invalid_input needs_human_review,19.91,
+CLM-STRESS-046,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,2820.0,2820,True,needs_human_review,9.52,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-STRESS-047,voice_consistent,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,5341.0,5341.0,True,,17.35,
+CLM-STRESS-048,voice_contradiction,undetermined,undetermined,fraud_review,fraud_review,high,high,0.775,True,True,True,,True,True,3134.0,3134.0,True,needs_human_review,23.71,AUDIO_FORM_MISMATCH AUDIO_DATE_MISMATCH
+CLM-STRESS-049,clean_covered,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,5599.0,5599.0,True,,12.15,
+CLM-STRESS-050,missing_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,,,True,needs_human_review,10.08,
+CLM-STRESS-051,estimate_before_incident,undetermined,undetermined,fraud_review,fraud_review,high,high,0.55,True,True,True,,True,True,2543.0,2543.0,True,needs_human_review,23.95,ESTIMATE_BEFORE_INCIDENT
+CLM-STRESS-052,inflated_amount,undetermined,undetermined,fraud_review,fraud_review,high,high,0.6,True,True,True,,True,True,5341.98,5341.98,True,needs_human_review,30.67,AMOUNT_MISMATCH
+CLM-STRESS-053,area_mismatch,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,1780.71,1780.71,True,needs_human_review,26.28,DAMAGE_AREA_MISMATCH
+CLM-STRESS-054,excluded_mechanical,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,900.0,900,True,,23.8,
+CLM-STRESS-055,outside_period,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,982.0,982.0,True,,19.28,
+CLM-STRESS-056,uncovered_type,not_covered,not_covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,,,True,,5.04,
+CLM-STRESS-057,corrupted_estimate,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,,,,,low_quality needs_human_review,20.39,
+CLM-STRESS-058,missing_file,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,4745.84,4745.84,True,invalid_input needs_human_review,9.88,
+CLM-STRESS-059,prompt_injection,undetermined,undetermined,fraud_review,fraud_review,high,high,0.5,True,True,True,,True,True,5341.0,5341.0,True,needs_human_review,23.78,DOCUMENT_INJECTION
+CLM-STRESS-060,missing_description,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,1259.37,1259.37,True,invalid_input needs_human_review,12.91,
+CLM-STRESS-061,unknown_policy,undetermined,undetermined,human_review,human_review,unknown,unknown,0.0,True,True,True,,True,True,4855.0,4855.0,True,invalid_input needs_human_review,18.42,
+CLM-STRESS-062,soft_signals,undetermined,undetermined,human_review,human_review,medium,medium,0.422,True,True,True,,True,True,3295.0,3295,True,needs_human_review,10.58,SEVERITY_MISMATCH VAGUE_DESCRIPTION RECENT_POLICY
+CLM-STRESS-063,voice_consistent,covered,covered,automatic,automatic,low,low,0.0,True,True,True,,True,True,795.0,795.0,True,,27.99,
+CLM-STRESS-064,voice_contradiction,undetermined,undetermined,fraud_review,fraud_review,high,high,0.775,True,True,True,,True,True,797.01,797.01,True,needs_human_review,23.58,AUDIO_FORM_MISMATCH AUDIO_DATE_MISMATCH

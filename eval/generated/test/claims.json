@@ -217,64 +217,66 @@
     "estimated_amount_eur": 5767.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "../../../data/sample-claim/damage-rear-view.svg",
-      "files/CLM-TEST-015-estimate.txt"
+      "files/CLM-TEST-015-estimate.txt",
+      "files/CLM-TEST-015.transcript.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-016",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-05-06",
+      "date": "2026-05-04",
       "type": "collision",
-      "description": "The driver-side door was dented by another car in the car park."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 3942.0,
+    "estimated_amount_eur": 801.52,
     "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg"
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-016-estimate.txt",
+      "files/CLM-TEST-016.transcript.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-017",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-09-20",
+      "date": "2026-06-12",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4098.62,
+    "estimated_amount_eur": 2842.61,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
       "files/CLM-TEST-017-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-018",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-09-14",
+      "date": "2026-07-25",
       "type": "collision",
-      "description": "The driver-side door was dented by another car in the car park."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 12886,
+    "estimated_amount_eur": 1276.0,
     "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-018-estimate.txt"
+      "../../../data/sample-claim/damage-left-side.svg"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-019",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-04-22",
+      "date": "2026-10-09",
       "type": "collision",
-      "description": "Rear-ended by a van at a roundabout."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4473.24,
+    "estimated_amount_eur": 4848.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-019-estimate.txt"
@@ -283,27 +285,28 @@
   },
   {
     "claim_id": "CLM-TEST-020",
-    "policy_id": "POL-TEST-02",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-11-01",
-      "type": "mechanical_failure",
-      "description": "Gearbox breakdown, no impact."
+      "date": "2026-11-14",
+      "type": "collision",
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 1686,
+    "estimated_amount_eur": 11752,
     "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-020-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-021",
-    "policy_id": "POL-TEST-02",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2027-01-19",
+      "date": "2026-06-18",
       "type": "collision",
-      "description": "The driver-side door was dented by another car in the car park."
+      "description": "Le coffre a ete embouti par l'arriere."
     },
-    "estimated_amount_eur": 1349.0,
+    "estimated_amount_eur": 805.25,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-021-estimate.txt"
@@ -312,25 +315,27 @@
   },
   {
     "claim_id": "CLM-TEST-022",
-    "policy_id": "POL-TEST-04",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-11-10",
-      "type": "theft",
-      "description": "Vol du vehicule devant le domicile."
+      "date": "2026-11-08",
+      "type": "mechanical_failure",
+      "description": "Panne mecanique : le moteur a casse sur l'autoroute."
     },
-    "estimated_amount_eur": 13199,
-    "attachments": [],
+    "estimated_amount_eur": 2306,
+    "attachments": [
+      "files/CLM-TEST-022-estimate.txt"
+    ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-023",
     "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-09-02",
+      "date": "2027-01-13",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "The driver-side door was dented by another car in the car park."
     },
-    "estimated_amount_eur": 4152.0,
+    "estimated_amount_eur": 5492.64,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-023-estimate.txt"
@@ -339,29 +344,25 @@
   },
   {
     "claim_id": "CLM-TEST-024",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-04",
     "incident": {
-      "date": "2026-09-11",
-      "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "date": "2026-11-10",
+      "type": "theft",
+      "description": "Vol du vehicule devant le domicile."
     },
-    "estimated_amount_eur": 2476.03,
-    "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-024-estimate.txt",
-      "files/missing-photo.jpg"
-    ],
+    "estimated_amount_eur": 13291,
+    "attachments": [],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-025",
-    "policy_id": "POL-TEST-02",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-08-02",
+      "date": "2026-09-12",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 4075.0,
+    "estimated_amount_eur": 3080.05,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-025-estimate.txt"
@@ -372,26 +373,27 @@
     "claim_id": "CLM-TEST-026",
     "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-11-07",
+      "date": "2026-08-07",
       "type": "collision",
-      "description": ""
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 2584.73,
+    "estimated_amount_eur": 3741.41,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-026-estimate.txt"
+      "files/CLM-TEST-026-estimate.txt",
+      "files/missing-photo.jpg"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-027",
-    "policy_id": "POL-DOES-NOT-EXIST",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-04-27",
+      "date": "2026-08-16",
       "type": "collision",
       "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 2819.0,
+    "estimated_amount_eur": 3928.61,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-027-estimate.txt"
@@ -400,13 +402,13 @@
   },
   {
     "claim_id": "CLM-TEST-028",
-    "policy_id": "POL-TEST-05",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-11-12",
+      "date": "2026-09-06",
       "type": "collision",
-      "description": "Degats importants constates, vehicule retrouve endommage pendant la nuit."
+      "description": ""
     },
-    "estimated_amount_eur": 3814,
+    "estimated_amount_eur": 1022.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-028-estimate.txt"
@@ -415,31 +417,31 @@
   },
   {
     "claim_id": "CLM-TEST-029",
-    "policy_id": "POL-TEST-02",
+    "policy_id": "POL-DOES-NOT-EXIST",
     "incident": {
-      "date": "2026-05-28",
+      "date": "2026-10-21",
       "type": "collision",
       "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 3352.02,
+    "estimated_amount_eur": 1174.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "../../../data/sample-claim/damage-rear-view.svg",
       "files/CLM-TEST-029-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-030",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-05",
     "incident": {
-      "date": "2026-09-12",
+      "date": "2026-10-30",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "Severe damage found in the morning, unclear what happened."
     },
-    "estimated_amount_eur": 1578.0,
+    "estimated_amount_eur": 2234,
     "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg"
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-030-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
@@ -447,70 +449,73 @@
     "claim_id": "CLM-TEST-031",
     "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-10-21",
+      "date": "2026-07-26",
       "type": "collision",
-      "description": "The driver-side door was dented by another car in the car park."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 1174.0,
+    "estimated_amount_eur": 5251.09,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-031-estimate.txt"
+      "files/CLM-TEST-031-estimate.txt",
+      "files/CLM-TEST-031.transcript.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-032",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-10-17",
+      "date": "2026-10-18",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 16910,
+    "estimated_amount_eur": 3922.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-032-estimate.txt"
+      "files/CLM-TEST-032-estimate.txt",
+      "files/CLM-TEST-032.transcript.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-033",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-11-05",
+      "date": "2026-04-26",
       "type": "collision",
-      "description": "Le coffre a ete embouti par l'arriere."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 3617.99,
+    "estimated_amount_eur": 4200.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
       "files/CLM-TEST-033-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-034",
-    "policy_id": "POL-TEST-02",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-11-20",
-      "type": "mechanical_failure",
-      "description": "Panne mecanique : le moteur a casse sur l'autoroute."
+      "date": "2026-06-09",
+      "type": "collision",
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 2564,
+    "estimated_amount_eur": 5800.75,
     "attachments": [
-      "files/CLM-TEST-034-estimate.txt"
+      "../../../data/sample-claim/damage-left-side.svg"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-035",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2027-01-03",
+      "date": "2026-06-23",
       "type": "collision",
       "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4906.0,
+    "estimated_amount_eur": 890.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-035-estimate.txt"
@@ -519,25 +524,28 @@
   },
   {
     "claim_id": "CLM-TEST-036",
-    "policy_id": "POL-TEST-04",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-07-10",
-      "type": "theft",
-      "description": "Vol du vehicule devant le domicile."
+      "date": "2026-11-18",
+      "type": "collision",
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 14410,
-    "attachments": [],
+    "estimated_amount_eur": 24818,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-036-estimate.txt"
+    ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-037",
     "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-08-18",
+      "date": "2026-11-22",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "Rear-ended by a van at a roundabout."
     },
-    "estimated_amount_eur": 4342.0,
+    "estimated_amount_eur": 4635.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-037-estimate.txt"
@@ -546,29 +554,27 @@
   },
   {
     "claim_id": "CLM-TEST-038",
-    "policy_id": "POL-TEST-02",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-05-08",
-      "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "date": "2026-12-01",
+      "type": "mechanical_failure",
+      "description": "Gearbox breakdown, no impact."
     },
-    "estimated_amount_eur": 769.8,
+    "estimated_amount_eur": 986,
     "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-038-estimate.txt",
-      "files/missing-photo.jpg"
+      "files/CLM-TEST-038-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-039",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-11-22",
+      "date": "2027-01-08",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "The driver-side door was dented by another car in the car park."
     },
-    "estimated_amount_eur": 3962.0,
+    "estimated_amount_eur": 4686.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-039-estimate.txt"
@@ -577,28 +583,25 @@
   },
   {
     "claim_id": "CLM-TEST-040",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-04",
     "incident": {
-      "date": "2026-09-13",
-      "type": "collision",
-      "description": ""
+      "date": "2026-09-10",
+      "type": "theft",
+      "description": "Vol du vehicule devant le domicile."
     },
-    "estimated_amount_eur": 2106.0,
-    "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-040-estimate.txt"
-    ],
+    "estimated_amount_eur": 11634,
+    "attachments": [],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-041",
-    "policy_id": "POL-DOES-NOT-EXIST",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-04-12",
+      "date": "2026-07-08",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 1001.0,
+    "estimated_amount_eur": 4172.76,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-041-estimate.txt"
@@ -607,58 +610,59 @@
   },
   {
     "claim_id": "CLM-TEST-042",
-    "policy_id": "POL-TEST-05",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-10-30",
+      "date": "2026-09-03",
       "type": "collision",
-      "description": "Degats importants constates, vehicule retrouve endommage pendant la nuit."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4380,
+    "estimated_amount_eur": 4610.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-042-estimate.txt"
+      "files/CLM-TEST-042-estimate.txt",
+      "files/missing-photo.jpg"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-043",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-06-22",
+      "date": "2026-05-13",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4914.0,
+    "estimated_amount_eur": 5339.41,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "../../../data/sample-claim/damage-rear-view.svg",
       "files/CLM-TEST-043-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-044",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-03",
     "incident": {
-      "date": "2026-06-01",
+      "date": "2026-04-01",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": ""
     },
-    "estimated_amount_eur": 4998.0,
+    "estimated_amount_eur": 2450.0,
     "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg"
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-044-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-045",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-DOES-NOT-EXIST",
     "incident": {
-      "date": "2026-10-22",
+      "date": "2026-05-08",
       "type": "collision",
-      "description": "The driver-side door was dented by another car in the car park."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 3660.48,
+    "estimated_amount_eur": 4188.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-045-estimate.txt"
@@ -667,13 +671,13 @@
   },
   {
     "claim_id": "CLM-TEST-046",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-05",
     "incident": {
-      "date": "2026-08-08",
+      "date": "2026-11-13",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "Severe damage found in the morning, unclear what happened."
     },
-    "estimated_amount_eur": 5608,
+    "estimated_amount_eur": 3173,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-046-estimate.txt"
@@ -682,16 +686,17 @@
   },
   {
     "claim_id": "CLM-TEST-047",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-06-10",
+      "date": "2026-04-20",
       "type": "collision",
-      "description": "Le coffre a ete embouti par l'arriere."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4631.0,
+    "estimated_amount_eur": 3448.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-047-estimate.txt"
+      "files/CLM-TEST-047-estimate.txt",
+      "files/CLM-TEST-047.transcript.txt"
     ],
     "reported_by": "policyholder"
   },
@@ -699,13 +704,15 @@
     "claim_id": "CLM-TEST-048",
     "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-12-19",
-      "type": "mechanical_failure",
-      "description": "Gearbox breakdown, no impact."
+      "date": "2026-08-05",
+      "type": "collision",
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 1111,
+    "estimated_amount_eur": 2658.0,
     "attachments": [
-      "files/CLM-TEST-048-estimate.txt"
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-048-estimate.txt",
+      "files/CLM-TEST-048.transcript.txt"
     ],
     "reported_by": "policyholder"
   },
@@ -713,38 +720,41 @@
     "claim_id": "CLM-TEST-049",
     "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2027-01-18",
+      "date": "2026-09-15",
       "type": "collision",
       "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 965.0,
+    "estimated_amount_eur": 4972.43,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
+      "../../../data/sample-claim/damage-rear-view.svg",
       "files/CLM-TEST-049-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-050",
-    "policy_id": "POL-TEST-04",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-05-10",
-      "type": "theft",
-      "description": "Vol du vehicule devant le domicile."
+      "date": "2026-08-09",
+      "type": "collision",
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 9077,
-    "attachments": [],
+    "estimated_amount_eur": 3008.12,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg"
+    ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-051",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-11-20",
+      "date": "2026-06-04",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "Scraped the left side on a wall."
     },
-    "estimated_amount_eur": 2196.0,
+    "estimated_amount_eur": 3907.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-051-estimate.txt"
@@ -753,29 +763,28 @@
   },
   {
     "claim_id": "CLM-TEST-052",
-    "policy_id": "POL-TEST-01",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-09-14",
+      "date": "2026-10-08",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "The driver-side door was dented by another car in the car park."
     },
-    "estimated_amount_eur": 3116.0,
+    "estimated_amount_eur": 28013,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-052-estimate.txt",
-      "files/missing-photo.jpg"
+      "files/CLM-TEST-052-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-053",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-02",
     "incident": {
-      "date": "2026-04-04",
+      "date": "2026-06-20",
       "type": "collision",
-      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+      "description": "Le coffre a ete embouti par l'arriere."
     },
-    "estimated_amount_eur": 4756.1,
+    "estimated_amount_eur": 2410.29,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-053-estimate.txt"
@@ -784,28 +793,27 @@
   },
   {
     "claim_id": "CLM-TEST-054",
-    "policy_id": "POL-TEST-03",
+    "policy_id": "POL-TEST-05",
     "incident": {
-      "date": "2026-08-01",
-      "type": "collision",
-      "description": ""
+      "date": "2026-12-12",
+      "type": "mechanical_failure",
+      "description": "Gearbox breakdown, no impact."
     },
-    "estimated_amount_eur": 1714.0,
+    "estimated_amount_eur": 3570,
     "attachments": [
-      "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-054-estimate.txt"
     ],
     "reported_by": "policyholder"
   },
   {
     "claim_id": "CLM-TEST-055",
-    "policy_id": "POL-DOES-NOT-EXIST",
+    "policy_id": "POL-TEST-01",
     "incident": {
-      "date": "2026-06-02",
+      "date": "2027-01-07",
       "type": "collision",
-      "description": "Scraped the left side on a wall."
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
     },
-    "estimated_amount_eur": 4427.17,
+    "estimated_amount_eur": 2231.0,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
       "files/CLM-TEST-055-estimate.txt"
@@ -814,16 +822,136 @@
   },
   {
     "claim_id": "CLM-TEST-056",
+    "policy_id": "POL-TEST-04",
+    "incident": {
+      "date": "2026-05-10",
+      "type": "theft",
+      "description": "Vol du vehicule devant le domicile."
+    },
+    "estimated_amount_eur": 9448,
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-057",
+    "policy_id": "POL-TEST-03",
+    "incident": {
+      "date": "2026-11-22",
+      "type": "collision",
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+    },
+    "estimated_amount_eur": 919.54,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-057-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-058",
+    "policy_id": "POL-TEST-03",
+    "incident": {
+      "date": "2026-04-03",
+      "type": "collision",
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+    },
+    "estimated_amount_eur": 3048.3,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-058-estimate.txt",
+      "files/missing-photo.jpg"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-059",
+    "policy_id": "POL-TEST-03",
+    "incident": {
+      "date": "2026-06-26",
+      "type": "collision",
+      "description": "The driver-side door was dented by another car in the car park."
+    },
+    "estimated_amount_eur": 605.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-059-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-060",
+    "policy_id": "POL-TEST-02",
+    "incident": {
+      "date": "2026-11-17",
+      "type": "collision",
+      "description": ""
+    },
+    "estimated_amount_eur": 3956.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-060-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-061",
+    "policy_id": "POL-DOES-NOT-EXIST",
+    "incident": {
+      "date": "2026-08-01",
+      "type": "collision",
+      "description": "Portiere gauche enfoncee par un vehicule en stationnement."
+    },
+    "estimated_amount_eur": 5387.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-061-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-062",
     "policy_id": "POL-TEST-05",
     "incident": {
-      "date": "2026-11-11",
+      "date": "2026-10-25",
       "type": "collision",
       "description": "Severe damage found in the morning, unclear what happened."
     },
-    "estimated_amount_eur": 3378,
+    "estimated_amount_eur": 2758,
     "attachments": [
       "../../../data/sample-claim/damage-left-side.svg",
-      "files/CLM-TEST-056-estimate.txt"
+      "files/CLM-TEST-062-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-063",
+    "policy_id": "POL-TEST-01",
+    "incident": {
+      "date": "2026-09-19",
+      "type": "collision",
+      "description": "The driver-side door was dented by another car in the car park."
+    },
+    "estimated_amount_eur": 4218.13,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-063-estimate.txt",
+      "files/CLM-TEST-063.transcript.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-TEST-064",
+    "policy_id": "POL-TEST-02",
+    "incident": {
+      "date": "2026-08-03",
+      "type": "collision",
+      "description": "The driver-side door was dented by another car in the car park."
+    },
+    "estimated_amount_eur": 2240.0,
+    "attachments": [
+      "../../../data/sample-claim/damage-left-side.svg",
+      "files/CLM-TEST-064-estimate.txt",
+      "files/CLM-TEST-064.transcript.txt"
     ],
     "reported_by": "policyholder"
   }

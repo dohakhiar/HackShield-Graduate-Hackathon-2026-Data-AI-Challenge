@@ -268,7 +268,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.26,
+      "duration_ms": 0.11,
       "evidence_ids": [
         "ev-form-incident-date",
         "ev-form-incident-type",
@@ -282,7 +282,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.03,
+      "duration_ms": 0.01,
       "evidence_ids": [
         "ev-policy-coverage",
         "ev-policy-period",
@@ -294,7 +294,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.44,
+      "duration_ms": 0.25,
       "evidence_ids": [
         "ev-pdf-estimate-amount",
         "ev-pdf-estimate-date",
@@ -307,7 +307,7 @@
       "status": "ok",
       "state": null,
       "message": "{\"coverage\": \"C-02\", \"period\": \"C-01\", \"evidence\": \"C-03\", \"fraud\": \"C-04\", \"deductible\": \"C-05\"}",
-      "duration_ms": 0.19,
+      "duration_ms": 0.16,
       "evidence_ids": []
     },
     {
@@ -315,7 +315,7 @@
       "status": "ok",
       "state": null,
       "message": "score=0.55",
-      "duration_ms": 0.05,
+      "duration_ms": 0.04,
       "evidence_ids": []
     },
     {
@@ -323,7 +323,7 @@
       "status": "ok",
       "state": null,
       "message": "",
-      "duration_ms": 0.22,
+      "duration_ms": 0.16,
       "evidence_ids": []
     }
   ],
@@ -338,7 +338,7 @@
   "rejected_outputs": [],
   "explanation_source": "template",
   "letter": "VeriClaim Mutual (assureur fictif) - PROJET DE LETTRE, a valider par un gestionnaire\n\nObjet : votre declaration de sinistre CLM-SYN-004\n\nMadame, Monsieur,\n\nApres examen, nous ne pouvons pas prendre en charge ce sinistre au titre de votre contrat. Motif : Le type de sinistre 'mechanical_failure' n'est pas couvert par les garanties de la police (third_party_liability).\n\nReferences contractuelles : C-02.\n\nNous restons a votre disposition.\n\nLe service sinistres",
-  "latency_ms": 4.18,
+  "latency_ms": 2.09,
   "llm_usage": {
     "prompt_tokens": 0,
     "completion_tokens": 0

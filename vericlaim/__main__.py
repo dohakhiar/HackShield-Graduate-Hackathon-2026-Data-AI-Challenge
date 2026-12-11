@@ -79,7 +79,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--llm", action="store_true")
     a.set_defaults(fn=cmd_run_all)
     e = sub.add_parser("evaluate", help="evaluation sur les splits generes (dev, test)")
-    e.add_argument("--splits", nargs="+", default=["dev", "test", "stress"])
+    e.add_argument("--splits", nargs="+", default=["dev", "test", "stress", "unseen"])
     e.add_argument("--llm", action="store_true")
     e.set_defaults(fn=cmd_evaluate)
     args = p.parse_args(argv)

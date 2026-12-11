@@ -7,7 +7,7 @@
     "fraud_risk": "low (attendu low, score 0.0)",
     "citations_requises_manquantes": [],
     "eligible_amount_eur": 1550.0,
-    "latency_ms": 430.32
+    "latency_ms": 41.8
   },
   {
     "claim_id": "CLM-SYN-002",
@@ -17,7 +17,7 @@
     "fraud_risk": "unknown (attendu unknown, score 0.35)",
     "citations_requises_manquantes": [],
     "eligible_amount_eur": null,
-    "latency_ms": 10.91
+    "latency_ms": 3.26
   },
   {
     "claim_id": "CLM-SYN-003",
@@ -27,7 +27,7 @@
     "fraud_risk": "high (attendu high, score 0.878)",
     "citations_requises_manquantes": [],
     "eligible_amount_eur": null,
-    "latency_ms": 5.15
+    "latency_ms": 2.53
   },
   {
     "claim_id": "CLM-SYN-004",
@@ -37,6 +37,6 @@
     "fraud_risk": "low (attendu low, score 0.0)",
     "citations_requises_manquantes": [],
     "eligible_amount_eur": null,
-    "latency_ms": 4.18
+    "latency_ms": 2.09
   }
 ]
