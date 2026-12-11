@@ -21,18 +21,44 @@ retrouve les clauses du contrat, calcule un **score de risque de fraude explicab
 | CLM-SYN-003 | revue fraude, contradictions, C-01 + C-04 | revue fraude, score 0.88, 4 signaux cites, C-01 + C-04, sans accusation |
 | CLM-SYN-004 | non couvert, C-02 | non couvert (panne mecanique exclue), C-02 |
 
-Evaluation sur 3 jeux generes (56 dossiers chacun, 14 scenarios) - detail dans [results/EVALUATION_RESULTS.md](results/EVALUATION_RESULTS.md) :
+Evaluation sur 4 jeux generes (64 dossiers chacun, 16 scenarios dont 2 avec declaration orale) - detail dans
+[results/EVALUATION_RESULTS.md](results/EVALUATION_RESULTS.md) :
 
-| Metrique | dev | test (cache) | stress |
-|---|---:|---:|---:|
-| Exactitude decision + routage | 100 % | 100 % | 67,9 % |
-| Precision de la route automatique | 100 % | 100 % | **100 %** |
-| Citations valides | 100 % | 100 % | 100 % |
-| Revue fraude : precision / rappel | 100 / 100 % | 100 / 100 % | 60 / 37,5 % |
-| Latence moyenne | ~3 ms | ~2 ms | ~2 ms |
+| Metrique | dev | test | stress | unseen |
+|---|---:|---:|---:|---:|
+| Exactitude decision + routage | 100 % | 100 % | 100 % (67,9 % avant correction) | 73,4 % |
+| Precision de la route automatique | 100 % | 100 % | 100 % | **100 %** |
+| Citations valides | 100 % | 100 % | 100 % | 100 % |
+| Revue fraude : precision / rappel | 100 / 100 % | 100 / 100 % | 100 / 100 % | 100 / 55 % |
+| Latence p95 | < 4 ms | < 4 ms | < 4 ms | < 4 ms |
 
-Le jeu `stress` utilise expres un format de devis et des formulations inconnus : l'extraction echoue, mais le systeme
-**echoue en securite** (revue humaine) et ne prend jamais de decision automatique fausse. Voir [Limites](#limites).
+- `dev` a servi au reglage ; `test` utilise d'autres formulations et un autre format de devis.
+- `stress` (format anglo-saxon, vocabulaire inconnu) a d'abord donne 67,9 %, puis a servi a corriger les extracteurs.
+- `unseen` a ete ecrit **apres** cette correction et n'a jamais servi au reglage : c'est la mesure de generalisation
+  la plus honnete. Ses erreurs viennent toutes de l'extraction du devis (titre "ESTIMATION", date `16.06.2026`,
+  zones abregees `AVG`). Le systeme **echoue en securite** : aucun dossier n'est accepte ou refuse a tort,
+  les cas douteux partent en revue humaine.
+
+## Modalites prises en charge
+
+| Modalite | Formats | Traitement (100 % local, sans cle API) |
+|---|---|---|
+| Formulaire | JSON (format `claims.json` ou `sample-claim`) | champs, zones, gravite et termes vagues ; type classifie si absent |
+| Police / contrat | `policies.json`, contrat `.md` | garanties, periode, franchise ; clauses par BM25 |
+| Devis / documents | `.txt`, `.pdf`, `.md` | montant, date, zones, reference (FR/EN, plusieurs formats) ; detection d'injection |
+| Images du kit | `.svg` | analyse geometrique : regions de dommage, surface relative, zone |
+| Photos reelles | `.jpg`, `.png`, `.webp`, `.bmp` | controle de nettete, puis modele vision local Ollama (`qwen2.5vl:3b`) en sortie JSON stricte, ou YOLO entraine sur VehiDE |
+| Declaration orale | `.wav`, `.mp3`, `.m4a`, `.ogg`, `.flac`, `.webm`, ou `*.transcript.txt` | transcription Whisper locale (`faster-whisper`), puis comparaison avec le formulaire et les photos |
+
+Activer les modeles locaux (optionnel) :
+
+```powershell
+ollama pull qwen2.5vl:3b        # photos reelles
+pip install faster-whisper      # declarations orales
+```
+
+Sans ces modeles, la piece concernee est signalee (`extraction_failed`) et le dossier part en revue humaine.
+Exemples : `python -m vericlaim run samples/voice-contradiction/claim.json` (voir [samples/README.md](samples/README.md)).
 
 ## Installation (Windows)
 
@@ -51,15 +77,30 @@ pip install -r requirements.txt
 
 ## Utilisation
 
+**Interface web (le plus simple)** : double-cliquer sur `start_demo.bat` (Windows), ou :
+
+```powershell
+streamlit run app/streamlit_app.py
+```
+
+| Onglet | Usage |
+|---|---|
+| Traiter un dossier | les 4 cas officiels, avec un menu **Simuler un probleme** (devis supprime, date modifiee, fichier illisible, injection, police inconnue) |
+| Nouveau dossier | formulaire de saisie + depot de photos, devis et audio, ou enregistrement au micro |
+| File de revue | dossiers transmis a un gestionnaire ; accepter / refuser / demander des pieces (journalise) |
+| Evaluation | metriques des 4 jeux, matrices de confusion, liste des erreurs |
+| Architecture | schema de la chaine de traitement |
+
+**Ligne de commande** :
+
 ```powershell
 python -m vericlaim run CLM-SYN-001                 # un dossier synthetique -> decision JSON
 python -m vericlaim run CLM-SYN-003 --full          # + EvidenceStore, agents, temps, clauses
 python -m vericlaim run CLM-SYN-001 --letter        # + projet de lettre
 python -m vericlaim run data/sample-claim/claim.json
 python -m vericlaim run-all                         # 4 cas officiels -> results/official/
-python -m vericlaim evaluate                        # dev + test + stress -> results/
-python -m pytest -q                                 # 22 tests automatises
-streamlit run app/streamlit_app.py                  # demo + portail de revue + tableau d'evaluation
+python -m vericlaim evaluate                        # dev, test, stress, unseen -> results/
+python -m pytest -q                                 # tests automatises
 ```
 
 Explication redigee par un LLM local (optionnel) : installer [Ollama](https://ollama.com), `ollama pull qwen2.5:7b-instruct`,
@@ -78,7 +119,8 @@ Orchestrateur deterministe (pipeline.py, code Python, pas un LLM) - agents en pa
    |-- Agent formulaire   -> date, type (classifie si absent), description, montant, inventaire des pieces
    |-- Agent police       -> garanties, periode de validite, franchise
    |-- Agent document     -> montant, date, zones du devis (.txt/.pdf) + detection d'injection
-   '-- Agent image        -> vue, zone endommagee, gravite (SVG vectoriel | YOLO VehiDE pour les photos)
+   |-- Agent image        -> vue, zone endommagee, gravite (SVG vectoriel | vision Ollama | YOLO VehiDE)
+   '-- Agent audio        -> transcription Whisper locale, zones, dates, termes vagues
    |
    v
 EvidenceStore (schema officiel contracts/evidence-store.schema.json, valide a chaque execution)
@@ -100,7 +142,7 @@ Decision JSON + explication (template ou LLM valide) + projet de lettre
 |---|---|
 | `vericlaim/schemas.py` | Modeles Pydantic : Evidence, EvidenceStore, FraudSignal, Decision, etats d'erreur |
 | `vericlaim/loader.py` | Lecture des 2 formats de dossier, normalisation, validation d'entree |
-| `vericlaim/agents/` | Specialistes formulaire, police, document, image |
+| `vericlaim/agents/` | Specialistes formulaire, police, document, image, audio |
 | `vericlaim/contract.py` | Decoupage du contrat par clause + recherche BM25 (FR/EN) |
 | `vericlaim/fraud.py` | Signaux de fraude, score, bloc `consistency` |
 | `vericlaim/arbiter.py` | Decision deterministe et ordonnee |
@@ -129,7 +171,11 @@ Score = OU bruite des poids : `1 - prod(1 - w)`. Un signal *materiel* suffit a d
 | `AMOUNT_MISMATCH` montant declare >= 2x le devis (>= 4x : 0,6) | 0,5 | oui | montant declare + montant devis |
 | `DAMAGE_AREA_MISMATCH` zone declaree != zone visible sur photo | 0,5 | oui | description + image |
 | `ESTIMATE_ZONE_MISMATCH` zones du devis != photos | 0,5 | oui | devis + image |
-| `DOCUMENT_INJECTION` instructions cachees dans un document | 0,5 | oui | document |
+| `DOCUMENT_INJECTION` instructions cachees dans un document ou a l'oral | 0,5 | oui | document / audio |
+| `AUDIO_FORM_MISMATCH` zone citee a l'oral != formulaire | 0,5 | oui | audio + description |
+| `AUDIO_PHOTO_MISMATCH` zone citee a l'oral != photos | 0,5 | oui | audio + image |
+| `AUDIO_DATE_MISMATCH` date citee a l'oral != date declaree | 0,55 | oui | audio + date |
+| `VAGUE_AUDIO_STATEMENT` declaration orale vague | 0,1 | non | audio |
 | `DECLARED_DAMAGE_NOT_VISIBLE` photo de la zone declaree sans dommage | 0,35 | non | description + image |
 | `SEVERITY_MISMATCH` gravite declaree != observee | 0,2 | non | description + image |
 | `VAGUE_DESCRIPTION` ("alleged", "overnight"...) | 0,15 | non | description |
@@ -151,25 +197,38 @@ Chaque agent est isole : une panne devient un etat, et la chaine va toujours jus
 
 ## Evaluation
 
-- **dev** (graine 7) : formulations et format de devis utilises pendant le developpement.
-- **test** (graine 2026) : formulations FR/EN et format de devis differents (`Total TTC : 2 340,50 EUR`, dates `jj/mm/aaaa`), jamais utilise pour regler les regles.
-- **stress** (graine 99) : format de devis anglo-saxon (`Amount due: EUR 2,340.50`, `Issued on Nov 18, 2026`) et vocabulaire inconnu, pour mesurer les limites.
+| Jeu | Graine | Role |
+|---|---:|---|
+| dev | 7 | reglage des regles |
+| test | 2026 | formulations FR/EN et devis differents (`Total TTC : 2 340,50 EUR`, `jj/mm/aaaa`) |
+| stress | 99 | devis anglo-saxon (`Amount due: EUR 2,340.50`, `Issued on Nov 18, 2026`) ; utilise ensuite pour corriger |
+| unseen | 31337 | ecrit apres la correction, jamais utilise pour regler (`TOTAL A PAYER 1.177,17 EUR`, `16.06.2026`) |
 
-14 scenarios x 4 par jeu : dossier propre, devis manquant, devis anterieur, montant gonfle, zone incoherente, panne exclue,
+16 scenarios x 4 par jeu : dossier propre, devis manquant, devis anterieur, montant gonfle, zone incoherente, panne exclue,
 hors periode, garantie absente, devis corrompu, fichier introuvable, injection de prompt, description vide, police inconnue,
-signaux faibles. Les labels sont fixes **par construction** a partir du contrat, jamais en executant le pipeline.
+signaux faibles, declaration orale coherente, declaration orale contradictoire. Les labels sont fixes **par construction** a partir du contrat, jamais en executant le pipeline.
 
-Limite importante : sur `dev` et `test`, les labels decoulent des memes clauses que les regles ; 100 % y mesure la
+Limite importante : les labels decoulent des memes clauses que les regles ; 100 % sur `dev`/`test` mesure la
 conformite de l'implementation au contrat, pas une performance de detection de fraude reelle.
 
 ## Limites
 
-- Extraction par expressions regulieres : un format de devis inconnu n'est pas lu (jeu `stress`). Le dossier part alors en revue humaine.
-- Mots-cles de zones : "when I came **back**" est lu comme "arriere" et cree un faux positif (`CLM-STRESS-014`).
-- Images du kit : ce sont des dessins vectoriels ; la vue (avant / arriere / cote) vient des metadonnees du fichier.
-  Les vraies photos demandent le modele YOLO entraine sur VehiDE ; sans lui, une photo part en revue humaine (`extraction_failed`).
-- RAG : 70 % de hit@1 sur 10 questions paraphrasees (les questions du pipeline, elles, retrouvent la bonne clause).
-- Les poids des signaux sont fixes a la main, pas appris : aucun jeu etiquete de fraude reelle n'a ete utilise.
+- Extraction par regles : un format jamais vu peut ne pas etre lu (jeu `unseen` : titre "ESTIMATION",
+  date `16.06.2026`, abreviations `AVG`). Le dossier part alors en revue humaine ; aucune decision automatique fausse.
+- Les zones du vehicule sont reconnues par mots-cles FR/EN ; une formulation inhabituelle peut masquer une incoherence.
+- Images du kit : dessins vectoriels ; la vue vient des metadonnees du fichier. Photos reelles : le modele vision
+  Ollama est utilise sans entrainement (zero-shot) et sa confiance est plafonnee a 0,75 ; il n'a pas ete evalue sur
+  VehiDE faute de temps (prevu : mAP du detecteur YOLO sur le split de validation).
+- Audio : la transcription Whisper n'a pas ete mesuree (WER) ; les jeux d'evaluation utilisent des transcriptions.
+- RAG : 70 % de hit@1 sur 10 questions paraphrasees ; les questions du pipeline retrouvent la bonne clause.
+- Poids des signaux fixes a la main : aucun jeu etiquete de fraude reelle n'a ete utilise.
+
+## Pistes d'amelioration
+
+1. Extraction de secours par LLM local (sortie JSON validee) quand les regles ne trouvent pas montant ou date.
+2. Detecteur de dommages YOLO entraine sur VehiDE, evalue par mAP sur son split de validation.
+3. Recherche hybride (BM25 + embeddings) et re-classement pour les contrats longs avec avenants.
+4. Calibrage des poids de fraude sur un jeu etiquete (gradient boosting + explications SHAP).
 
 ## Cout et latence
 
@@ -192,10 +251,10 @@ secondes par dossier, 0 EUR d'API ; les jetons sont comptes dans `llm_usage`.
 | Donnee | Source | Licence |
 |---|---|---|
 | Cas, polices, contrat, sample-claim | Kit HackShield | synthetique, fourni |
-| Jeux dev/test/stress | `eval/generate_cases.py` | synthetique, genere |
+| Jeux dev/test/stress/unseen | `eval/generate_cases.py` | synthetique, genere |
 | VehiDE (vision) | [Kaggle](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) | Apache 2.0 (non commite) |
 
 ## Modifications apportees au kit
 
-Ajout de `vericlaim/`, `eval/`, `tests/`, `app/`, `results/`, `requirements.txt` ; README d'origine renomme en
+Ajout de `vericlaim/`, `eval/`, `tests/`, `app/`, `results/`, `samples/`, `docs/`, `requirements.txt`, `start_demo.bat` ; README d'origine renomme en
 `KIT_README.md` ; `.gitignore` et `.env.example` completes. Les fichiers de donnees et contrats du kit sont inchanges.
