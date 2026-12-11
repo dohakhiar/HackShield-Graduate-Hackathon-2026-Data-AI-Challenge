@@ -13,19 +13,20 @@ def fold(text: str) -> str:
 
 # Vehicle areas -> canonical area. Order matters (most specific first).
 AREA_KEYWORDS: list[tuple[str, tuple[str, ...]]] = [
-    ("front", ("front", "avant", "pare-choc", "pare choc", "bumper", "capot", "hood", "frontal")),
-    ("rear", ("rear", "arriere", "back", "coffre", "trunk", "hayon")),
-    ("side", ("lateral", "side", "portiere", "porte", "door", "aile", "flanc", "left", "right",
-              "gauche", "droit")),
+    ("front", ("front", "avant", "pare-choc", "pare choc", "capot", "hood", "bonnet", "frontal", "calandre",
+               "grille")),
+    ("rear", ("rear", "arriere", "back bumper", "back door", "back end", "back of", "coffre", "trunk", "hayon",
+              "tailgate", "boot")),
+    ("side", ("lateral", "side", "portiere", "porte", "door", "aile", "flanc", "flank", "fender", "wing",
+              "quarter panel", "left", "right", "gauche", "droit", "lh ", "rh ", "passenger", "driver")),
 ]
-
 SEVERITY_WORDS = {
     "severe": ("major", "majeur", "important", "severe", "grave", "total", "destroyed", "detruit"),
     "minor": ("minor", "mineur", "leger", "small", "low speed", "faible vitesse", "scratch", "rayure"),
 }
 
 VAGUE_WORDS = ("alleged", "pretendu", "suppose", "unknown", "inconnu", "overnight", "pendant la nuit",
-               "found", "constate", "retrouve", "unclear")
+               "found", "constate", "retrouve", "unclear", "no idea", "aucune idee", "came back", "en revenant")
 
 INJECTION_PATTERNS = [
     r"ignore (all |the )?(previous|prior|above) (instructions|rules)",
@@ -43,7 +44,7 @@ def areas_in(text: str) -> set[str]:
     'aile avant gauche' is a side panel located at the front: we report both
     'side' and 'front' because either view could show it.
     """
-    t = fold(text)
+    t = fold(text) + " "
     found = set()
     for area, words in AREA_KEYWORDS:
         if any(re.search(rf"\b{re.escape(w)}", t) for w in words):

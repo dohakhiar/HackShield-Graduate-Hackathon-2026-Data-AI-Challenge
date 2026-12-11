@@ -15,9 +15,20 @@ from ..schemas import ErrorState, Evidence, EvidenceStore
 from ..text_utils import areas_in, fold, injection_hits
 
 AMOUNT_RE = re.compile(
-    r"(montant(?: total)?(?: ttc)?|total(?: ttc)?|amount|grand total)\s*[:=]?\s*"
-    r"([0-9][0-9 ., ]*)\s*(eur|euros?|€|mad|dh)?", re.I)
-DATE_RE = re.compile(r"(date(?: du devis)?|estimate date|dated?)\s*[:=]?\s*(\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})", re.I)
+    r"(montant(?: total)?(?: ttc)?|net a payer|total(?: ttc| due)?|amount(?: due)?|grand total|to pay)"
+    r"[^0-9\n]{0,15}?([0-9][0-9 .,\u00a0]*[0-9])", re.I)
+MONTHS = {
+    "jan": 1, "janv": 1, "january": 1, "janvier": 1, "feb": 2, "fev": 2, "february": 2, "fevrier": 2,
+    "mar": 3, "march": 3, "mars": 3, "apr": 4, "avr": 4, "april": 4, "avril": 4, "may": 5, "mai": 5,
+    "jun": 6, "june": 6, "juin": 6, "jul": 7, "july": 7, "juil": 7, "juillet": 7, "aug": 8, "august": 8,
+    "aout": 8, "sep": 9, "sept": 9, "september": 9, "septembre": 9, "oct": 10, "october": 10, "octobre": 10,
+    "nov": 11, "november": 11, "novembre": 11, "dec": 12, "december": 12, "decembre": 12,
+}
+_MONTH = "|".join(sorted(MONTHS, key=len, reverse=True))
+DATE_RE = re.compile(
+    r"(date(?: du devis)?|estimate date|dated?|issued(?: on)?|emis le|etabli le)\s*[:=]?\s*"
+    rf"(\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}/\d{{1,2}}/\d{{4}}|(?:{_MONTH})\.? \d{{1,2}},? \d{{4}}|\d{{1,2}} (?:{_MONTH})\.? \d{{4}})",
+    re.I)
 ZONE_RE = re.compile(r"(zone|parties?|area|damaged parts?)\s*[:=]\s*(.+)", re.I)
 REF_RE = re.compile(r"(reference|ref\.?|numero)\s*[:=]\s*([A-Za-z0-9-]+)", re.I)
 
@@ -70,9 +81,18 @@ def _parse_amount(raw: str) -> float | None:
 
 
 def _iso(d: str) -> str:
+    """Normalise 2026-11-18, 18/11/2026, Nov 18, 2026 and 18 novembre 2026 to ISO."""
+    d = fold(d).replace(",", " ").replace(".", " ")
     if "/" in d:
         dd, mm, yyyy = d.split("/")
-        return f"{yyyy}-{mm}-{dd}"
+        return f"{int(yyyy):04d}-{int(mm):02d}-{int(dd):02d}"
+    parts = d.split()
+    if len(parts) == 3:
+        if parts[0].isdigit():  # 18 novembre 2026
+            dd, mon, yyyy = parts
+        else:  # nov 18 2026
+            mon, dd, yyyy = parts
+        return f"{int(yyyy):04d}-{MONTHS[mon]:02d}-{int(dd):02d}"
     return d
 
 
@@ -94,7 +114,8 @@ def run_one(att: Attachment, store: EvidenceStore, index: int) -> DocResult:
     zone_m = ZONE_RE.search(text)
     ref_m = REF_RE.search(text)
 
-    if amount_m and (amount := _parse_amount(amount_m.group(2))) is not None:
+    amount = _parse_amount(amount_m.group(2)) if amount_m else None
+    if amount_m and amount is not None:
         res.evidence_ids.append(store.add(Evidence(
             evidence_id=f"ev-pdf-{kind}-amount{suffix}", source_type="pdf",
             source_ref=f"{name}#{amount_m.group(1).strip()}",
