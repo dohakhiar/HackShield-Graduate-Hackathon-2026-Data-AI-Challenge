@@ -10,5 +10,6 @@ streamlit>=1.50
 pandas>=2.0
 
 # Optional local models (no API key)
+# litellm>=1.40          # provider-agnostic LLM for explanations
 # faster-whisper>=1.0    # voice statements
 # ultralytics>=8.3       # YOLO trained on VehiDE

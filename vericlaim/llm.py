@@ -1,6 +1,10 @@
-"""Optional local LLM (Ollama) used ONLY to phrase the explanation.
+"""Optional LLM used ONLY to phrase the explanation.
 
-Enable with VERICLAIM_LLM=ollama (and optionally LLM_MODEL, OLLAMA_HOST).
+Two providers:
+  * VERICLAIM_LLM=ollama  - direct call to a local Ollama server (LLM_MODEL, OLLAMA_HOST);
+  * VERICLAIM_LLM=litellm - provider-agnostic call through LiteLLM, so the same code
+    works with a local model (LLM_MODEL=ollama/qwen2.5:7b-instruct) or any hosted
+    provider whose key is set in the local .env (never committed).
 The LLM receives the decision and the EvidenceStore evidences (id + text),
 never a raw file. Its output is validated by vericlaim.citations; an output
 citing an unknown id is rejected and regenerated once, then the deterministic
@@ -26,12 +30,49 @@ SYSTEM = (
 )
 
 
+def provider() -> str:
+    return os.getenv("VERICLAIM_LLM", "").lower()
+
+
 def enabled() -> bool:
-    return os.getenv("VERICLAIM_LLM", "").lower() == "ollama"
+    return provider() in ("ollama", "litellm")
 
 
 def model_name() -> str:
-    return os.getenv("LLM_MODEL") or "qwen2.5:7b-instruct"
+    default = "ollama/qwen2.5:7b-instruct" if provider() == "litellm" else "qwen2.5:7b-instruct"
+    return os.getenv("LLM_MODEL") or default
+
+
+def _parse(content: str) -> str:
+    """Extract the 'explanation' field from a JSON answer (tolerates text around it)."""
+    start, end = content.find("{"), content.rfind("}")
+    if start < 0 or end <= start:
+        raise ValueError("sortie LLM sans JSON")
+    try:
+        return str(json.loads(content[start:end + 1])["explanation"])
+    except (KeyError, json.JSONDecodeError, TypeError) as exc:
+        raise ValueError(f"sortie LLM mal formee: {exc}") from exc
+
+
+def _explain_litellm(messages: list[dict]) -> tuple[str, dict]:
+    try:
+        import litellm
+    except ImportError as exc:
+        raise RuntimeError("litellm non installe (pip install litellm)") from exc
+    kwargs = {"model": model_name(), "messages": messages, "temperature": 0,
+              "timeout": float(os.getenv("LLM_TIMEOUT", 120))}
+    if os.getenv("LLM_API_KEY"):
+        kwargs["api_key"] = os.environ["LLM_API_KEY"]
+    if model_name().startswith("ollama"):
+        kwargs["api_base"] = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+    try:
+        resp = litellm.completion(**kwargs)
+    except Exception as exc:  # network, auth, rate limit: all mean "unavailable"
+        raise RuntimeError(f"LLM indisponible: {exc}") from exc
+    usage = getattr(resp, "usage", None)
+    return _parse(resp.choices[0].message.content or ""), {
+        "prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+        "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}
 
 
 def explain(decision: Decision, store: EvidenceStore, feedback: str = "") -> tuple[str, dict]:
@@ -46,10 +87,12 @@ def explain(decision: Decision, store: EvidenceStore, feedback: str = "") -> tup
     user = json.dumps(payload, ensure_ascii=False)
     if feedback:
         user += f"\nTa reponse precedente a ete rejetee : {feedback}. Corrige les citations."
+    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}]
+    if provider() == "litellm":
+        return _explain_litellm(messages)
     body = json.dumps({
         "model": model_name(), "stream": False, "format": "json",
-        "options": {"temperature": 0},
-        "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": user}],
+        "options": {"temperature": 0}, "messages": messages,
     }).encode()
     host = os.getenv("OLLAMA_HOST", "http://localhost:11434").rstrip("/")
     req = urllib.request.Request(f"{host}/api/chat", data=body, headers={"Content-Type": "application/json"})
@@ -59,8 +102,8 @@ def explain(decision: Decision, store: EvidenceStore, feedback: str = "") -> tup
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         raise RuntimeError(f"LLM indisponible: {exc}") from exc
     try:
-        text = json.loads(out["message"]["content"])["explanation"]
-    except (KeyError, json.JSONDecodeError, TypeError) as exc:
+        text = _parse(out["message"]["content"])
+    except (KeyError, TypeError) as exc:
         raise ValueError(f"sortie LLM mal formee: {exc}") from exc
     usage = {"prompt_tokens": out.get("prompt_eval_count", 0), "completion_tokens": out.get("eval_count", 0)}
     return str(text), usage

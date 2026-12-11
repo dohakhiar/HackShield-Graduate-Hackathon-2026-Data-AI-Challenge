@@ -106,6 +106,10 @@ python -m pytest -q                                 # tests automatises
 Explication redigee par un LLM local (optionnel) : installer [Ollama](https://ollama.com), `ollama pull qwen2.5:7b-instruct`,
 puis ajouter `--llm` (ou `VERICLAIM_LLM=ollama`). Sans LLM, une explication deterministe est produite.
 
+Via **LiteLLM** (n'importe quel fournisseur, meme code) : `pip install litellm`, puis `VERICLAIM_LLM=litellm` et
+`LLM_MODEL=ollama/qwen2.5:7b-instruct` (local) ou un modele heberge avec sa cle dans `.env`. Quel que soit le
+fournisseur, l'explication est validee (citations existantes) et la decision ne depend jamais du LLM.
+
 ## Architecture
 
 ```text
@@ -147,7 +151,7 @@ Decision JSON + explication (template ou LLM valide) + projet de lettre
 | `vericlaim/fraud.py` | Signaux de fraude, score, bloc `consistency` |
 | `vericlaim/arbiter.py` | Decision deterministe et ordonnee |
 | `vericlaim/citations.py` | Validateur : toute reference doit exister dans le store |
-| `vericlaim/llm.py` | Redaction optionnelle via Ollama, sortie validee |
+| `vericlaim/llm.py` | Redaction optionnelle via Ollama ou LiteLLM, sortie validee |
 | `eval/` | Generateur de perturbations et banc d'evaluation |
 | `app/streamlit_app.py` | Demo, file de revue humaine, tableau d'evaluation |
 
